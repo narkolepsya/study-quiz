@@ -167,7 +167,7 @@ begin
 end; $$;
 -- Existing grants and RLS policies remain. The round helper now checks both modes.
 create or replace function public.study_room_progress(p_room uuid)
-returns jsonb language plpgsql stable security definer set search_path='' as $
+returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare r public.rooms%rowtype; n integer; ids jsonb; ready jsonb; q text;
 begin
  if auth.uid() is null or not public.is_room_member(p_room) then raise exception 'Not authorized'; end if;
@@ -178,13 +178,13 @@ begin
  select coalesce(jsonb_agg(m.user_id order by m.user_id),'[]'::jsonb) into ids from public.room_members m where m.room_id=p_room and exists(select 1 from public.room_answers a where a.room_id=p_room and a.user_id=m.user_id and a.question_id=q);
  select coalesce(jsonb_agg(m.user_id order by m.user_id),'[]'::jsonb) into ready from public.room_members m where m.room_id=p_room and exists(select 1 from public.study_round_ready s where s.room_id=p_room and s.user_id=m.user_id and s.question_id=q) and exists(select 1 from public.room_answers a where a.room_id=p_room and a.user_id=m.user_id and a.question_id=q);
  return jsonb_build_object('members',n,'answered',jsonb_array_length(ids),'answered_ids',ids,'ready_ids',ready);
-end; $;
+end; $$;
 revoke all on function public.study_room_progress(uuid) from public,anon;
 grant execute on function public.study_room_progress(uuid) to authenticated;
 
 -- One confirmation per member and question. Room lock serializes concurrent confirmations.
 create or replace function public.confirm_study_round(p_room uuid,p_expected integer,p_question text)
-returns void language plpgsql security definer set search_path='' as $
+returns void language plpgsql security definer set search_path='' as $$
 declare r public.rooms%rowtype;
 begin
  select * into r from public.rooms where id=p_room for update;
@@ -196,13 +196,13 @@ begin
    if r.current_question+1=jsonb_array_length(r.quiz) then update public.rooms set status='finished',quiz=case when r.mode='competitive' then (select quiz from public.competitive_banks where room_id=p_room) else r.quiz end where id=p_room;
    else update public.rooms set current_question=current_question+1 where id=p_room; end if;
  end if;
-end; $;
+end; $$;
 revoke all on function public.confirm_study_round(uuid,integer,text) from public,anon;
 grant execute on function public.confirm_study_round(uuid,integer,text) to authenticated;
 
 -- Legacy host RPC remains available only to start a room.
 create or replace function public.advance_study_room(p_room uuid,p_expected integer,p_status text)
-returns void language plpgsql security definer set search_path='' as $
+returns void language plpgsql security definer set search_path='' as $$
 declare r public.rooms%rowtype;
 begin
  select * into r from public.rooms where id=p_room for update;
@@ -210,7 +210,7 @@ begin
  if r.current_question<>p_expected then raise exception 'Question changed'; end if;
  if r.status='waiting' and p_status='active' then update public.rooms set status='active' where id=p_room;
  else raise exception 'Cada participante debe confirmar el avance'; end if;
-end; $;
+end; $$;
 
 
 commit;
