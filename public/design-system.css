@@ -81,6 +81,6 @@ html:not(.dark)[data-intensity="full"]{--swatch-lavender:#523474;--swatch-rose:#
 .swatches button[data-palette="blue"]{--swatch:var(--swatch-blue,var(--accent));background:var(--swatch)}
 .swatches button[data-palette="peach"]{--swatch:var(--swatch-peach,var(--accent));background:var(--swatch)}
 .swatches button[data-palette="mono"]{--swatch:var(--swatch-mono,var(--accent));background:var(--swatch)}
-.swatches button[data-palette]{position:relative;border:1px solid var(--control-line);box-shadow:none;min-width:28px;min-height:28px;padding:0}
+.swatches button[data-palette]{position:relative;border:1px solid var(--control-line);box-shadow:none;min-width:28px;min-height:28px;padding:0;transition:transform var(--duration-ui) var(--ease-ui)}
 .swatches button[data-palette][aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--control-line)}
 .swatches button[data-palette][aria-pressed=true]::after{content:"";position:absolute;top:46%;left:50%;width:9px;height:5px;border:solid var(--primary-text);border-width:0 0 2px 2px;transform:translate(-50%,-50%) rotate(-45deg)}
