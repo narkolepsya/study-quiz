@@ -61,7 +61,6 @@ html.decorative .settings-live-preview{background:radial-gradient(ellipse at 90%
 .preview-progress{height:5px;border-radius:8px;background:var(--soft);overflow:hidden}
 .preview-progress i{display:block;width:45%;height:100%;background:var(--accent)}
 .settings-page-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
-#settingsDialog .actions{position:static;padding:0;background:transparent}
 #settingsDialog input::placeholder,#panel textarea::placeholder{color:var(--muted);opacity:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.style-choice:hover,.settings-nav button:hover{border-color:var(--accent);transform:translateY(-2px)}#panel .option:not(:disabled):hover{border-color:var(--accent);background:color-mix(in srgb,var(--paper) 95%,var(--accent))}.app-rail button:hover svg{transform:translateX(2px)}}
