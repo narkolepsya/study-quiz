@@ -1,0 +1,401 @@
+[
+  {
+    "id": "arq-pipeline",
+    "subject": "Arquitectura y Organización",
+    "unit": "Segmentación",
+    "difficulty": "intermedia",
+    "prompt": "En un cauce F-D-E de tres etapas, 200 instrucciones independientes tardan un ciclo por etapa. ¿Cuál es el CPI real?",
+    "options": [
+      "1",
+      "1,01",
+      "3",
+      "0,99"
+    ],
+    "correct": 1,
+    "explanations": [
+      "Ignora el llenado y vaciado.",
+      "200 + 2 ciclos divididos por 200 instrucciones.",
+      "Es la latencia de una instrucción, no el CPI global.",
+      "El llenado aumenta los ciclos."
+    ],
+    "formula": "CPI = (200 + 3 − 1) / 200 = 1,01",
+    "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado",
+    "diagram": "pipeline"
+  },
+  {
+    "id": "arq-branch",
+    "subject": "Arquitectura y Organización",
+    "unit": "Segmentación",
+    "difficulty": "intermedia",
+    "prompt": "Un predictor acierta el 90 % de los saltos. Cada fallo pierde tres ciclos. ¿Qué penalización media corresponde a cada salto?",
+    "options": [
+      "0,1",
+      "2,7",
+      "0,3",
+      "3"
+    ],
+    "correct": 2,
+    "explanations": [
+      "Es la probabilidad de fallo.",
+      "Usa la probabilidad de acierto.",
+      "Multiplica probabilidad de fallo por penalización.",
+      "Es la penalización de un fallo individual."
+    ],
+    "formula": "0,10 × 3 = 0,3 ciclos/salto",
+    "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado"
+  },
+  {
+    "id": "arq-raw",
+    "subject": "Arquitectura y Organización",
+    "unit": "Dependencias",
+    "difficulty": "básica",
+    "prompt": "MOV R4,#5 seguido de ADD R7,R4,R2. ¿Qué dependencia existe?",
+    "options": [
+      "WAR",
+      "RAW",
+      "WAW",
+      "Ninguna"
+    ],
+    "correct": 1,
+    "explanations": [
+      "La escritura no ocurre después de la lectura.",
+      "La segunda instrucción necesita el valor escrito por la primera.",
+      "No escriben el mismo destino.",
+      "Compartir R4 aquí implica flujo de datos."
+    ],
+    "formula": "I1 escribe R4 → I2 lee R4",
+    "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado",
+    "diagram": "raw"
+  },
+  {
+    "id": "arq-war",
+    "subject": "Arquitectura y Organización",
+    "unit": "Dependencias",
+    "difficulty": "intermedia",
+    "prompt": "ADD R5,R2,R3 seguido de MOV R2,#9. ¿Qué dependencia sobre R2 existe?",
+    "options": [
+      "RAW",
+      "WAW",
+      "WAR",
+      "Ninguna"
+    ],
+    "correct": 2,
+    "explanations": [
+      "La primera instrucción no escribe R2.",
+      "Solo una instrucción escribe R2.",
+      "La segunda escribe un registro que la primera debe leer antes.",
+      "Existe una antidependencia."
+    ],
+    "formula": "I1 lee R2 → I2 escribe R2",
+    "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado"
+  },
+  {
+    "id": "arq-rename",
+    "subject": "Arquitectura y Organización",
+    "unit": "Dependencias",
+    "difficulty": "intermedia",
+    "prompt": "¿Qué técnica elimina una antidependencia falsa causada por reutilizar un nombre de registro?",
+    "options": [
+      "Renombramiento",
+      "Aumentar frecuencia",
+      "Predicción de saltos",
+      "Aumentar memoria"
+    ],
+    "correct": 0,
+    "explanations": [
+      "Asigna destinos distintos y conserva el flujo de valores.",
+      "No elimina la relación entre nombres.",
+      "Trata dependencias de control.",
+      "No cambia los registros usados."
+    ],
+    "formula": "Renombrar el destino y sus consumidores, preservando el significado del código.",
+    "source": "Solemne 2 2024-1, p. 3"
+  },
+  {
+    "id": "arq-ldr",
+    "subject": "Arquitectura y Organización",
+    "unit": "ARMv7",
+    "difficulty": "intermedia",
+    "prompt": "¿Qué hace LDRBNE R8,[R3] en ARM A32?",
+    "options": [
+      "Escribe un byte en memoria si Z=0",
+      "Lee una palabra si Z=0",
+      "Lee un byte si Z=1",
+      "Lee un byte si Z=0"
+    ],
+    "correct": 3,
+    "explanations": [
+      "LDR lee memoria; STR escribe.",
+      "B indica byte.",
+      "NE exige Z=0.",
+      "Lee ocho bits y los extiende con ceros al registro."
+    ],
+    "formula": "Si Z=0: R8 ← ZeroExtend(Mem8[R3])",
+    "source": "Solemne 2 2024-1, pp. 4–5; ejercicio adaptado"
+  },
+  {
+    "id": "arq-flags",
+    "subject": "Arquitectura y Organización",
+    "unit": "ARMv7",
+    "difficulty": "avanzada",
+    "prompt": "En A32 se ejecuta ADD R0,R1,R2 sin sufijo S, seguido de PUSHEQ {R0}. ¿Qué determina si se ejecuta PUSH?",
+    "options": [
+      "El valor de Z existente",
+      "Siempre el resultado de ADD",
+      "El valor de C",
+      "Siempre se ejecuta"
+    ],
+    "correct": 0,
+    "explanations": [
+      "ADD sin S conserva las banderas en este caso; EQ comprueba Z=1.",
+      "Se necesitaría ADDS para actualizar Z en este caso.",
+      "EQ no comprueba C.",
+      "EQ es una condición."
+    ],
+    "formula": "EQ ⇔ Z=1. Nota técnica: la pauta atribuye a ADD una actualización de Z que no corresponde a ADD sin S.",
+    "source": "Pauta Examen Final, p. 2; corrección técnica explícita"
+  },
+  {
+    "id": "arq-pc",
+    "subject": "Arquitectura y Organización",
+    "unit": "ARMv7",
+    "difficulty": "intermedia",
+    "prompt": "En ARM A32, ¿por qué el PC visible al calcular un salto se encuentra 8 bytes por delante de la instrucción actual?",
+    "options": [
+      "Cada instrucción ocupa 8 bytes",
+      "El modelo de tres etapas adelanta dos instrucciones de 4 bytes",
+      "El desplazamiento siempre es ocho",
+      "El registro SP cambia"
+    ],
+    "correct": 1,
+    "explanations": [
+      "A32 utiliza instrucciones de 4 bytes.",
+      "Es el comportamiento arquitectónico del PC, explicado por el modelo F-D-E.",
+      "El desplazamiento es independiente.",
+      "SP corresponde a la pila."
+    ],
+    "formula": "PC visible = dirección de instrucción + 8",
+    "source": "Pauta Examen Final, p. 2",
+    "diagram": "pipeline"
+  },
+  {
+    "id": "arq-struct",
+    "subject": "Arquitectura y Organización",
+    "unit": "Segmentación",
+    "difficulty": "intermedia",
+    "prompt": "Fetch y Execute necesitan acceder simultáneamente a una memoria de un solo puerto. ¿Qué conflicto aparece?",
+    "options": [
+      "RAW",
+      "WAR",
+      "Estructural",
+      "De control"
+    ],
+    "correct": 2,
+    "explanations": [
+      "No se requiere una dependencia de registros.",
+      "No es una antidependencia.",
+      "Ambas etapas compiten por el mismo recurso físico.",
+      "No necesariamente existe un salto."
+    ],
+    "formula": "Solución posible: separar recursos o detener el cauce.",
+    "source": "Pauta Examen 2024-2, p. 2"
+  },
+  {
+    "id": "arq-local",
+    "subject": "Arquitectura y Organización",
+    "unit": "Memoria",
+    "difficulty": "básica",
+    "prompt": "¿Por qué la localidad temporal favorece la memoria virtual?",
+    "options": [
+      "Elimina toda falta de página",
+      "Los datos usados recientemente pueden volver a utilizarse",
+      "Aumenta el espacio de direcciones",
+      "Cambia el tamaño de palabra"
+    ],
+    "correct": 1,
+    "explanations": [
+      "No garantiza ausencia de fallos.",
+      "Las páginas recientemente usadas pueden seguir residentes.",
+      "No cambia los bits de dirección.",
+      "No modifica la arquitectura de palabra."
+    ],
+    "formula": "Mayor probabilidad de encontrar la página residente.",
+    "source": "Pauta Examen 2024-2, pp. 2–3"
+  },
+  {
+    "id": "arq-numa",
+    "subject": "Arquitectura y Organización",
+    "unit": "Multiprocesadores",
+    "difficulty": "intermedia",
+    "prompt": "¿Qué distingue a CC-NUMA de un clúster convencional de memoria distribuida?",
+    "options": [
+      "Todos los accesos tienen igual latencia",
+      "No existe comunicación entre nodos",
+      "No tiene memoria local",
+      "Espacio de memoria compartido con coherencia y latencias no uniformes"
+    ],
+    "correct": 3,
+    "explanations": [
+      "NUMA implica accesos no uniformes.",
+      "Los nodos deben comunicarse.",
+      "Cada nodo puede tener memoria local.",
+      "Permite compartir memoria manteniendo coherencia de caché."
+    ],
+    "formula": "Acceso local y remoto con latencias distintas.",
+    "source": "Pauta Examen 2024-2, p. 3"
+  },
+  {
+    "id": "arq-amdahl",
+    "subject": "Arquitectura y Organización",
+    "unit": "Multiprocesadores",
+    "difficulty": "intermedia",
+    "prompt": "Si el 75 % de un programa es paralelizable, ¿cuál es su aceleración límite ideal al aumentar indefinidamente los procesadores?",
+    "options": [
+      "4",
+      "0,75",
+      "8",
+      "Infinita"
+    ],
+    "correct": 0,
+    "explanations": [
+      "La fracción secuencial 0,25 limita el resultado a 4.",
+      "Es la fracción paralelizable.",
+      "No puede superar el límite secuencial.",
+      "Solo sería ilimitada en el modelo ideal si toda la tarea fuera paralelizable."
+    ],
+    "formula": "S(N)=1/((1−p)+p/N); límite = 1/0,25 = 4",
+    "source": "Pauta Examen 2024-2, p. 3; ejercicio adaptado"
+  },
+  {
+    "id": "arq-micro",
+    "subject": "Arquitectura y Organización",
+    "unit": "Unidad de control",
+    "difficulty": "intermedia",
+    "prompt": "¿Qué diferencia a una microoperación de una microinstrucción?",
+    "options": [
+      "Son siempre idénticas",
+      "Una microoperación es una acción elemental y una microinstrucción puede codificar varias",
+      "Una microoperación es un programa completo",
+      "Una microinstrucción es necesariamente una instrucción ARM"
+    ],
+    "correct": 1,
+    "explanations": [
+      "Pertenecen a niveles distintos de descripción.",
+      "La palabra de control puede activar operaciones compatibles.",
+      "Es una acción elemental.",
+      "Pertenece al control microprogramado, no necesariamente a la ISA."
+    ],
+    "formula": "Ejemplo: MAR ← PC es una microoperación.",
+    "source": "Pauta Examen Final, p. 3; terminología aclarada"
+  },
+  {
+    "id": "arq-addr",
+    "subject": "Arquitectura y Organización",
+    "unit": "Memoria",
+    "difficulty": "básica",
+    "prompt": "Una memoria direccionable por byte utiliza direcciones de 12 bits. ¿Cuál es su capacidad?",
+    "options": [
+      "12 bytes",
+      "4096 bits",
+      "4096 bytes",
+      "16384 bytes"
+    ],
+    "correct": 2,
+    "explanations": [
+      "Confunde bits de dirección con capacidad.",
+      "Cada dirección identifica un byte.",
+      "2¹² posiciones de un byte.",
+      "Correspondería a palabras de cuatro bytes."
+    ],
+    "formula": "Capacidad = 2¹² × 1 B = 4096 B",
+    "source": "Concepto del resumen mostrado en conversación; ejercicio nuevo"
+  },
+  {
+    "id": "arq-perf",
+    "subject": "Arquitectura y Organización",
+    "unit": "Rendimiento",
+    "difficulty": "intermedia",
+    "prompt": "Dos procesadores ejecutan las mismas 1000 instrucciones. A tiene 2 GHz y CPI=2; B tiene 1 GHz y CPI=0,8. ¿Cuál termina antes?",
+    "options": [
+      "A",
+      "B",
+      "Iguales",
+      "No se puede saber"
+    ],
+    "correct": 1,
+    "explanations": [
+      "A demora 1 μs.",
+      "B demora 0,8 μs.",
+      "Sus tiempos son distintos.",
+      "Se conocen instrucciones, frecuencia y CPI."
+    ],
+    "formula": "T = N × CPI / f; A = 1 μs, B = 0,8 μs",
+    "source": "Métricas del resumen mostrado en conversación; ejercicio nuevo"
+  },
+  {
+    "id": "arq-through",
+    "subject": "Arquitectura y Organización",
+    "unit": "Rendimiento",
+    "difficulty": "básica",
+    "prompt": "¿Qué mide el throughput?",
+    "options": [
+      "Tiempo por operación",
+      "Cantidad almacenada",
+      "Bits de la dirección",
+      "Operaciones completadas por unidad de tiempo"
+    ],
+    "correct": 3,
+    "explanations": [
+      "Eso es latencia.",
+      "Eso es capacidad.",
+      "No es una medida de productividad.",
+      "Cuantifica la tasa de finalización."
+    ],
+    "formula": "Throughput = operaciones / tiempo",
+    "source": "Resumen conceptual mostrado en conversación"
+  },
+  {
+    "id": "arq-push",
+    "subject": "Arquitectura y Organización",
+    "unit": "ARMv7",
+    "difficulty": "intermedia",
+    "prompt": "En una pila descendente completa A32, PUSH {R4} con SP=0x1000, ¿qué ocurre?",
+    "options": [
+      "SP=0x0FFC y se almacena R4 allí",
+      "SP=0x1004 y se almacena R4",
+      "R4 se carga desde memoria",
+      "SP permanece igual"
+    ],
+    "correct": 0,
+    "explanations": [
+      "Se decrementa SP cuatro bytes y se escribe la palabra.",
+      "La pila crece hacia direcciones menores.",
+      "PUSH almacena; POP recupera.",
+      "PUSH actualiza SP."
+    ],
+    "formula": "SP ← SP−4; Mem32[SP] ← R4",
+    "source": "Pauta Examen Final, p. 2; ejercicio adaptado"
+  },
+  {
+    "id": "arq-offset",
+    "subject": "Arquitectura y Organización",
+    "unit": "ARMv7",
+    "difficulty": "avanzada",
+    "prompt": "En una codificación de desplazamiento con signo de 24 bits en complemento a dos, ¿cuál es el máximo valor positivo del campo antes de cualquier escalado?",
+    "options": [
+      "2²⁴−1",
+      "2²³",
+      "2²³−1",
+      "−2²³"
+    ],
+    "correct": 2,
+    "explanations": [
+      "Ignora el signo.",
+      "Ese valor no cabe como positivo.",
+      "El intervalo es −2²³ a 2²³−1.",
+      "Es el mínimo negativo."
+    ],
+    "formula": "Máximo = 8 388 607. En B/BL A32 el campo se escala por cuatro; no confundir campo con desplazamiento en bytes.",
+    "source": "Pauta Examen Final, p. 3; precisión técnica"
+  }
+]
