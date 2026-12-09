@@ -67,3 +67,20 @@ body.rail-pinned .app-rail button span,.app-rail.rail-peek button span{opacity:1
 @media(max-width:760px){.app-rail,.app-rail.rail-peek,.rail-pinned .app-rail{width:100%;border-radius:0;overflow-x:auto;overflow-y:hidden}.app-rail:not(.rail-peek) button span,.app-rail.rail-peek button span,body.rail-pinned .app-rail button span{opacity:1}.app-rail .rail-items button{min-width:44px;min-height:44px}.app-rail button svg{width:19px;height:19px}}
 .no-motion .app-rail,.no-motion .app-rail button span,.no-motion .ui-icon{transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.app-rail,.app-rail button span,.ui-icon{transition:none!important;transform:none!important}}
+
+/* Palette previews use the exact semantic accent of each available theme. */
+html.dark[data-intensity="neutral"]{--swatch-lavender:#d5bdf5;--swatch-rose:#f3b4d0;--swatch-sage:#b2e2c3;--swatch-blue:#b4d0fb;--swatch-peach:#f7c1a6;--swatch-mono:#dce0e8}
+html.dark[data-intensity="soft"]{--swatch-lavender:#d5bdf5;--swatch-rose:#f3b4d0;--swatch-sage:#b2e2c3;--swatch-blue:#b4d0fb;--swatch-peach:#f7c1a6;--swatch-mono:#dce0e8}
+html.dark[data-intensity="full"]{--swatch-lavender:#d8c2f6;--swatch-rose:#f5c0d7;--swatch-sage:#b2e2c3;--swatch-blue:#b4d0fb;--swatch-peach:#f7c1a6;--swatch-mono:#dce0e8}
+html:not(.dark)[data-intensity="neutral"]{--swatch-lavender:#59397e;--swatch-rose:#762449;--swatch-sage:#245038;--swatch-blue:#284775;--swatch-peach:#73371f;--swatch-mono:#3e444e}
+html:not(.dark)[data-intensity="soft"]{--swatch-lavender:#59397e;--swatch-rose:#762449;--swatch-sage:#245038;--swatch-blue:#284775;--swatch-peach:#73371f;--swatch-mono:#3e444e}
+html:not(.dark)[data-intensity="full"]{--swatch-lavender:#523474;--swatch-rose:#762449;--swatch-sage:#214a34;--swatch-blue:#25416c;--swatch-peach:#6a331d;--swatch-mono:#3e444e}
+.swatches button[data-palette="lavender"]{--swatch:var(--swatch-lavender,var(--accent));background:var(--swatch)}
+.swatches button[data-palette="rose"]{--swatch:var(--swatch-rose,var(--accent));background:var(--swatch)}
+.swatches button[data-palette="sage"]{--swatch:var(--swatch-sage,var(--accent));background:var(--swatch)}
+.swatches button[data-palette="blue"]{--swatch:var(--swatch-blue,var(--accent));background:var(--swatch)}
+.swatches button[data-palette="peach"]{--swatch:var(--swatch-peach,var(--accent));background:var(--swatch)}
+.swatches button[data-palette="mono"]{--swatch:var(--swatch-mono,var(--accent));background:var(--swatch)}
+.swatches button[data-palette]{position:relative;border:1px solid var(--control-line);box-shadow:none;min-width:28px;min-height:28px;padding:0}
+.swatches button[data-palette][aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--control-line)}
+.swatches button[data-palette][aria-pressed=true]::after{content:"";position:absolute;top:46%;left:50%;width:9px;height:5px;border:solid var(--primary-text);border-width:0 0 2px 2px;transform:translate(-50%,-50%) rotate(-45deg)}
