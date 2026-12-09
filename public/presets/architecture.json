@@ -18,12 +18,21 @@
       "Es la latencia de una instrucción, no el CPI global.",
       "El llenado aumenta los ciclos."
     ],
-    "formula": "CPI = (200 + 3 − 1) / 200 = 1,01",
     "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado",
     "diagram": "pipeline",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes.",
+    "latex": "CPI=\\frac{N+k-1}{N}=\\frac{202}{200}=1{,}01",
+    "feedback": "El CPI mide cuántos ciclos se consumen en promedio por instrucción terminada, no cuánto tarda una instrucción aislada. En el cauce ideal, la primera instrucción ocupa tres ciclos; las otras 199 terminan a razón de una por ciclo.",
+    "steps": [
+      "Identificar N=200 instrucciones y k=3 etapas.",
+      "Calcular los ciclos totales: 3+199=202.",
+      "Dividir por N: 202/200=1,01."
+    ],
+    "errors": [
+      "El CPI ideal de 1 es un límite para programas largos; el llenado hace que el CPI real sea mayor."
+    ]
   },
   {
     "id": "arq-branch",
@@ -44,11 +53,20 @@
       "Multiplica probabilidad de fallo por penalización.",
       "Es la penalización de un fallo individual."
     ],
-    "formula": "0,10 × 3 = 0,3 ciclos/salto",
     "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes.",
+    "latex": "P_{\\mathrm{media}}=(1-a)L=(1-0{,}90)\\cdot3=0{,}3",
+    "feedback": "La penalización media es una esperanza: no todos los saltos pierden ciclos. En este modelo, los aciertos cuestan cero ciclos adicionales y cada fallo cuesta tres.",
+    "steps": [
+      "Probabilidad de fallo: 1−0,90=0,10.",
+      "Multiplicar por el costo de cada fallo: 0,10×3.",
+      "Interpretar 0,3 como ciclos adicionales por salto, no por instrucción."
+    ],
+    "errors": [
+      "Si se pide penalización por instrucción, también debe conocerse la proporción de instrucciones de salto."
+    ]
   },
   {
     "id": "arq-raw",
@@ -69,12 +87,21 @@
       "No escriben el mismo destino.",
       "Compartir R4 aquí implica flujo de datos."
     ],
-    "formula": "I1 escribe R4 → I2 lee R4",
     "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado",
     "diagram": "raw",
     "evaluation": "Solemne 2 2024-1",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes.",
+    "feedback": "RAW (Read After Write) representa un flujo de información real. MOV produce un valor nuevo en R4; ADD necesita precisamente ese valor para calcular R7. El renombramiento por sí solo no puede eliminar esta dependencia.",
+    "steps": [
+      "I1 escribe R4.",
+      "I2 lee R4 y R2, escribe R7.",
+      "Existe RAW sobre R4; la ejecución debe respetar la disponibilidad del valor."
+    ],
+    "errors": [
+      "Leer un registro no equivale a modificarlo. Una RAW no implica necesariamente una detención si el cauce permite entregar el resultado a tiempo."
+    ],
+    "observation": "I1 escribe R4 → I2 lee R4"
   },
   {
     "id": "arq-war",
@@ -95,11 +122,20 @@
       "La segunda escribe un registro que la primera debe leer antes.",
       "Existe una antidependencia."
     ],
-    "formula": "I1 lee R2 → I2 escribe R2",
     "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado",
     "evaluation": "Solemne 2 2024-1",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes.",
+    "feedback": "WAR (Write After Read) aparece cuando una escritura posterior podría sobrescribir un valor antes de que una instrucción anterior lo lea. En orden de programa el valor antiguo se lee primero; el problema surge si se altera ese orden.",
+    "steps": [
+      "I1 lee R2 y R3 y escribe R5.",
+      "I2 escribe R2.",
+      "La escritura de I2 debe preservar el valor leído por I1."
+    ],
+    "errors": [
+      "WAR es una dependencia de nombre; no transmite el resultado de I1 a I2."
+    ],
+    "observation": "I1 lee R2 → I2 escribe R2"
   },
   {
     "id": "arq-rename",
@@ -120,11 +156,20 @@
       "Trata dependencias de control.",
       "No cambia los registros usados."
     ],
-    "formula": "Renombrar el destino y sus consumidores, preservando el significado del código.",
     "source": "Solemne 2 2024-1, p. 3",
     "evaluation": "Solemne 2 2024-1",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes.",
+    "feedback": "El renombramiento asigna distintos nombres físicos o lógicos a valores diferentes que reutilizan un mismo registro arquitectónico. Así elimina las antidependencias WAR y dependencias de salida WAW, pero mantiene RAW.",
+    "steps": [
+      "Identificar la escritura que reutiliza el nombre.",
+      "Asignarle un registro distinto disponible.",
+      "Actualizar los consumidores de ese nuevo valor, conservando el comportamiento original."
+    ],
+    "errors": [
+      "No renombrar únicamente el destino olvidando los consumidores posteriores."
+    ],
+    "observation": "Renombrar el destino y sus consumidores, preservando el significado del código."
   },
   {
     "id": "arq-ldr",
@@ -145,11 +190,21 @@
       "NE exige Z=0.",
       "Lee ocho bits y los extiende con ceros al registro."
     ],
-    "formula": "Si Z=0: R8 ← ZeroExtend(Mem8[R3])",
     "source": "Solemne 2 2024-1, pp. 4–5; ejercicio adaptado",
     "evaluation": "Solemne 2 2024-1",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes.",
+    "latex": "Z=0\\ \\Longrightarrow\\ R8\\gets\\operatorname{ZeroExtend}(\\mathrm{Mem}_8[R3])",
+    "feedback": "LDRBNE combina una operación de lectura, un tamaño de acceso de ocho bits y una condición de ejecución. R3 contiene la dirección, no el dato; R8 recibe el byte extendido con ceros a 32 bits. Si Z=1, la instrucción no modifica R8.",
+    "steps": [
+      "LDR: lectura desde memoria.",
+      "B: acceso de un byte.",
+      "NE: ejecutar únicamente si Z=0.",
+      "[R3]: usar el contenido de R3 como dirección efectiva."
+    ],
+    "errors": [
+      "No confundir NE con un resultado distinto de cero calculado automáticamente por esta instrucción."
+    ]
   },
   {
     "id": "arq-flags",
@@ -170,11 +225,20 @@
       "EQ no comprueba C.",
       "EQ es una condición."
     ],
-    "formula": "EQ ⇔ Z=1. Nota técnica: la pauta atribuye a ADD una actualización de Z que no corresponde a ADD sin S.",
     "source": "Pauta Examen Final, p. 2; corrección técnica explícita",
     "evaluation": "Pauta Examen Final",
     "classification": "nueva",
-    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes.",
+    "latex": "\\mathrm{EQ}\\iff Z=1",
+    "feedback": "En A32, ADD sin S no actualiza las banderas en este ejemplo. PUSHEQ consulta el Z que ya existía en el registro de estado. Por eso no se puede deducir si se ejecutará solo conociendo R1 y R2.",
+    "steps": [
+      "ADD calcula R0=R1+R2 sin actualizar NZCV.",
+      "PUSHEQ comprueba Z.",
+      "Si Z=1, almacena R0 en la pila; si Z=0, no realiza la operación."
+    ],
+    "errors": [
+      "La pauta atribuye la actualización de Z a ADD; técnicamente se requeriría ADDS en este caso."
+    ]
   },
   {
     "id": "arq-pc",
@@ -195,12 +259,21 @@
       "El desplazamiento es independiente.",
       "SP corresponde a la pila."
     ],
-    "formula": "PC visible = dirección de instrucción + 8",
     "source": "Pauta Examen Final, p. 2",
     "diagram": "pipeline",
     "evaluation": "Pauta Examen Final",
     "classification": "nueva",
-    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes.",
+    "latex": "PC_{\\mathrm{visible}}=A_{\\mathrm{instr}}+2\\cdot4=A_{\\mathrm{instr}}+8",
+    "feedback": "En el modelo F-D-E, mientras una instrucción se ejecuta, las dos siguientes están en decodificación y captación. Cada instrucción A32 ocupa cuatro bytes. El valor arquitectónico del PC conserva este desplazamiento incluso en implementaciones con cauces diferentes.",
+    "steps": [
+      "Separar la dirección de la instrucción de la lectura arquitectónica del PC.",
+      "Contar dos instrucciones adelantadas de cuatro bytes.",
+      "Añadir el desplazamiento del salto cuando corresponda."
+    ],
+    "errors": [
+      "No confundir el desplazamiento de ocho bytes con el tamaño de una instrucción o del campo de salto."
+    ]
   },
   {
     "id": "arq-struct",
@@ -221,11 +294,20 @@
       "Ambas etapas compiten por el mismo recurso físico.",
       "No necesariamente existe un salto."
     ],
-    "formula": "Solución posible: separar recursos o detener el cauce.",
     "source": "Pauta Examen 2024-2, p. 2",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes.",
+    "feedback": "Un conflicto estructural se produce cuando dos operaciones necesitan el mismo recurso físico en el mismo ciclo y dicho recurso no puede atenderlas simultáneamente. Aquí Fetch y Execute compiten por un único puerto de memoria.",
+    "steps": [
+      "Identificar el recurso: puerto de memoria.",
+      "Identificar las solicitudes concurrentes: captación y acceso a datos.",
+      "Resolver con una detención, puertos adicionales o memorias/cachés separadas."
+    ],
+    "errors": [
+      "No todos los conflictos son dependencias RAW: también pueden ocurrir entre instrucciones sin registros compartidos."
+    ],
+    "observation": "Solución posible: separar recursos o detener el cauce."
   },
   {
     "id": "arq-local",
@@ -246,11 +328,20 @@
       "No cambia los bits de dirección.",
       "No modifica la arquitectura de palabra."
     ],
-    "formula": "Mayor probabilidad de encontrar la página residente.",
     "source": "Pauta Examen 2024-2, pp. 2–3",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes.",
+    "feedback": "La localidad temporal describe la tendencia a reutilizar información recientemente accedida. Si las páginas activas permanecen en memoria física, aumenta la probabilidad de que el próximo acceso encuentre su página residente y disminuyan los fallos.",
+    "steps": [
+      "Identificar las páginas usadas recientemente.",
+      "Considerar si permanecen en memoria física.",
+      "Relacionar su reutilización con una menor tasa de fallos de página."
+    ],
+    "errors": [
+      "Un programa puede tener buena localidad y aun así sufrir fallos si su conjunto de trabajo excede la memoria disponible."
+    ],
+    "observation": "Mayor probabilidad de encontrar la página residente."
   },
   {
     "id": "arq-numa",
@@ -271,11 +362,20 @@
       "Cada nodo puede tener memoria local.",
       "Permite compartir memoria manteniendo coherencia de caché."
     ],
-    "formula": "Acceso local y remoto con latencias distintas.",
     "source": "Pauta Examen 2024-2, p. 3",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes.",
+    "feedback": "CC-NUMA permite que los procesadores compartan un espacio de direcciones coherente aunque la memoria se distribuya físicamente entre nodos. Acceder a memoria local suele ser más rápido que acceder a memoria remota. Un clúster convencional utiliza memoria distribuida y comunicación explícita entre nodos.",
+    "steps": [
+      "Distinguir memoria física distribuida de espacio de direcciones compartido.",
+      "Interpretar NUMA como latencia no uniforme.",
+      "Interpretar CC como coherencia de caché."
+    ],
+    "errors": [
+      "Memoria compartida no implica latencia uniforme ni ausencia de comunicación."
+    ],
+    "observation": "Acceso local y remoto con latencias distintas."
   },
   {
     "id": "arq-amdahl",
@@ -296,11 +396,20 @@
       "No puede superar el límite secuencial.",
       "Solo sería ilimitada en el modelo ideal si toda la tarea fuera paralelizable."
     ],
-    "formula": "S(N)=1/((1−p)+p/N); límite = 1/0,25 = 4",
     "source": "Pauta Examen 2024-2, p. 3; ejercicio adaptado",
     "evaluation": "Pauta Examen 2024-2",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes.",
+    "latex": "S(N)=\\frac{1}{(1-p)+p/N},\\qquad S_{\\max}=\\frac{1}{1-0{,}75}=4",
+    "feedback": "Aunque la parte paralelizable se acelere indefinidamente, la parte secuencial sigue tardando lo mismo. Si el tiempo original se normaliza a 1, el 25% secuencial establece un piso de 0,25 para el tiempo mejorado.",
+    "steps": [
+      "Identificar p=0,75 y la fracción secuencial 1−p=0,25.",
+      "Tomar el límite de p/N cuando N crece indefinidamente.",
+      "Dividir el tiempo original por el mínimo tiempo posible: 1/0,25."
+    ],
+    "errors": [
+      "La aceleración es una razón adimensional, no un porcentaje de paralelismo."
+    ]
   },
   {
     "id": "arq-micro",
@@ -321,11 +430,20 @@
       "Es una acción elemental.",
       "Pertenece al control microprogramado, no necesariamente a la ISA."
     ],
-    "formula": "Ejemplo: MAR ← PC es una microoperación.",
     "source": "Pauta Examen Final, p. 3; terminología aclarada",
     "evaluation": "Pauta Examen Final",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Unidad de control e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Unidad de control e identifica qué datos o condiciones son relevantes.",
+    "feedback": "Una microoperación describe una acción elemental interna, como transferir el contenido de un registro. En una unidad de control microprogramada, una microinstrucción es una palabra de control que puede activar una o varias microoperaciones compatibles en un ciclo.",
+    "steps": [
+      "Distinguir instrucción ISA de acción interna.",
+      "Ejemplo: MAR ← PC es una transferencia elemental.",
+      "Una palabra de control puede seleccionar señales para ejecutar esa transferencia."
+    ],
+    "errors": [
+      "No suponer que toda unidad de control necesita microprogramación."
+    ],
+    "observation": "Ejemplo: MAR ← PC es una microoperación."
   },
   {
     "id": "arq-addr",
@@ -346,10 +464,19 @@
       "2¹² posiciones de un byte.",
       "Correspondería a palabras de cuatro bytes."
     ],
-    "formula": "Capacidad = 2¹² × 1 B = 4096 B",
     "source": "Concepto del resumen mostrado en conversación; ejercicio nuevo",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes.",
+    "latex": "C=2^{n}\\cdot u=2^{12}\\cdot1\\,\\mathrm{B}=4096\\,\\mathrm{B}=4\\,\\mathrm{KiB}",
+    "feedback": "El número de bits de una dirección determina cuántas posiciones distintas pueden identificarse. La unidad de direccionamiento determina cuánto ocupa cada posición. Son propiedades independientes.",
+    "steps": [
+      "Con 12 bits existen 2¹²=4096 direcciones distintas.",
+      "Cada dirección identifica un byte, no 12 bits de datos.",
+      "Multiplicar las posiciones por un byte."
+    ],
+    "errors": [
+      "Si se direccionaran palabras de cuatro bytes, la capacidad sería cuatro veces mayor con el mismo número de direcciones."
+    ]
   },
   {
     "id": "arq-perf",
@@ -370,34 +497,52 @@
       "Sus tiempos son distintos.",
       "Se conocen instrucciones, frecuencia y CPI."
     ],
-    "formula": "T = N × CPI / f; A = 1 μs, B = 0,8 μs",
     "source": "Métricas del resumen mostrado en conversación; ejercicio nuevo",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes.",
+    "latex": "T_A=\\frac{1000\\cdot2}{2\\cdot10^9}=1\\,\\mu s,\\qquad T_B=\\frac{1000\\cdot0{,}8}{10^9}=0{,}8\\,\\mu s",
+    "feedback": "La frecuencia indica ciclos por segundo, pero el CPI indica cuántos ciclos necesita cada instrucción en promedio. Como ambos ejecutan la misma cantidad de instrucciones, B compensa su menor frecuencia con un CPI mucho menor.",
+    "steps": [
+      "Convertir GHz a ciclos/s: 1 GHz=10⁹ Hz.",
+      "Calcular ciclos totales N×CPI para cada procesador.",
+      "Dividir los ciclos por frecuencia y comparar los tiempos."
+    ],
+    "errors": [
+      "Un CPI menor que 1 es posible si se completan varias instrucciones por ciclo en promedio."
+    ]
   },
   {
     "id": "arq-through",
     "subject": "Arquitectura y Organización",
     "unit": "Rendimiento",
     "difficulty": "básica",
-    "prompt": "¿Qué mide el throughput?",
+    "prompt": "Un procesador segmentado completa varias instrucciones de forma simultánea. ¿Qué magnitud describe la tasa a la que finalizan, independientemente de cuánto tarda cada una?",
     "options": [
-      "Tiempo por operación",
-      "Cantidad almacenada",
-      "Bits de la dirección",
-      "Operaciones completadas por unidad de tiempo"
+      "Latencia de una instrucción",
+      "Capacidad del almacenamiento",
+      "Ancho de banda de datos en bytes por segundo",
+      "Productividad o throughput en instrucciones por segundo"
     ],
     "correct": 3,
     "explanations": [
-      "Eso es latencia.",
-      "Eso es capacidad.",
-      "No es una medida de productividad.",
-      "Cuantifica la tasa de finalización."
+      "La latencia mide el tiempo transcurrido desde que empieza una instrucción hasta que termina. No indica cuántas terminan por segundo.",
+      "La capacidad mide cuánta información puede almacenarse, por ejemplo en bytes. No mide una tasa de ejecución.",
+      "El ancho de banda expresa el volumen de datos transferidos por unidad de tiempo. Aunque puede limitar el rendimiento, no cuenta directamente las instrucciones terminadas.",
+      "La productividad cuenta operaciones terminadas en un intervalo. En un cauce segmentado puede aumentar aunque la latencia individual no disminuya."
     ],
-    "formula": "Throughput = operaciones / tiempo",
     "source": "Resumen conceptual mostrado en conversación",
     "classification": "nueva",
-    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes.",
+    "latex": "X=\\frac{N_{\\mathrm{completadas}}}{\\Delta t}\\quad [\\mathrm{operaciones/s}]",
+    "feedback": "La productividad o throughput mide la tasa a la que un sistema termina operaciones. No mide la duración de una operación individual. Por ejemplo, si un sistema completa 120 instrucciones en 2 segundos, su productividad es de 60 instrucciones/s; esto no permite deducir directamente la latencia de cada instrucción si existen operaciones simultáneas.",
+    "steps": [
+      "Contar operaciones efectivamente completadas: 120.",
+      "Medir el intervalo de observación: 2 s.",
+      "Dividir: 120/2=60 instrucciones/s."
+    ],
+    "errors": [
+      "El ancho de banda mide cantidad de datos transferidos por tiempo; la latencia mide tiempo por operación."
+    ]
   },
   {
     "id": "arq-push",
@@ -418,11 +563,20 @@
       "PUSH almacena; POP recupera.",
       "PUSH actualiza SP."
     ],
-    "formula": "SP ← SP−4; Mem32[SP] ← R4",
     "source": "Pauta Examen Final, p. 2; ejercicio adaptado",
     "evaluation": "Pauta Examen Final",
     "classification": "adaptada",
-    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes.",
+    "latex": "SP'=SP-4=\\mathtt{0x0FFC},\\qquad \\mathrm{Mem}_{32}[SP']\\gets R4",
+    "feedback": "PUSH utiliza una pila descendente completa: primero reserva espacio decrementando SP y luego almacena el registro en la nueva dirección. Una palabra A32 ocupa cuatro bytes.",
+    "steps": [
+      "Restar cuatro a 0x1000.",
+      "Escribir R4 en memoria desde 0x0FFC.",
+      "Conservar R4; actualizar SP."
+    ],
+    "errors": [
+      "PUSH no carga datos desde memoria ni modifica el valor del registro que almacena."
+    ]
   },
   {
     "id": "arq-offset",
@@ -443,11 +597,20 @@
       "El intervalo es −2²³ a 2²³−1.",
       "Es el mínimo negativo."
     ],
-    "formula": "Máximo = 8 388 607. En B/BL A32 el campo se escala por cuatro; no confundir campo con desplazamiento en bytes.",
     "source": "Pauta Examen Final, p. 3; precisión técnica",
     "evaluation": "Pauta Examen Final",
     "classification": "nueva",
-    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes.",
+    "latex": "-2^{23}\\leq x\\leq2^{23}-1,\\qquad x_{\\max}=8\\,388\\,607",
+    "feedback": "Un campo de n bits en complemento a dos representa desde −2^(n−1) hasta 2^(n−1)−1. Existe un valor negativo adicional porque el cero ocupa una representación no negativa. En B/BL A32, el campo se escala por cuatro antes de sumarse al PC visible.",
+    "steps": [
+      "Identificar n=24.",
+      "Calcular 2²³−1.",
+      "Si se pide desplazamiento en bytes A32, multiplicar el campo por cuatro: 33 554 428 bytes."
+    ],
+    "errors": [
+      "La pauta usa una aproximación de 2²³ y trata el campo como desplazamiento en bytes; distinguir ambas convenciones."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -460,13 +623,16 @@
     "prompt": "Un cauce ideal de 5 etapas ejecuta 80 instrucciones. Calcula el CPI incluyendo llenado.",
     "correct": 1.05,
     "tolerance": 0.0001,
-    "feedback": "Se necesitan N+k−1 ciclos si no hay detenciones.",
-    "latex": "\\frac{80+5-1}{80}=1.05",
+    "feedback": "El llenado inicial requiere cinco ciclos para completar la primera instrucción. Las 79 restantes completan una por ciclo bajo las hipótesis ideales.",
+    "latex": "CPI=\\frac{N+k-1}{N}=\\frac{84}{80}=1{,}05",
     "steps": [
-      "Ciclos: 84.",
+      "Ciclos totales: 5+79=84.",
       "Dividir por 80 instrucciones."
     ],
-    "hint": "La primera instrucción tarda cinco ciclos."
+    "hint": "La primera instrucción tarda cinco ciclos.",
+    "errors": [
+      "No confundir profundidad del cauce con CPI."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -493,7 +659,15 @@
       "WAW puede eliminarse renombrando.",
       "Es una dependencia de datos real."
     ],
-    "feedback": "WAR y WAW se deben al nombre compartido, no al consumo del valor producido."
+    "feedback": "RAW conserva un flujo real de datos. WAR y WAW existen por reutilización del nombre de un registro y pueden eliminarse con renombramiento.",
+    "steps": [
+      "RAW: escritura seguida de lectura del valor.",
+      "WAR: lectura seguida de escritura.",
+      "WAW: dos escrituras al mismo destino."
+    ],
+    "errors": [
+      "Una dependencia de nombre no significa que se pueda alterar el resultado visible del programa."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -513,7 +687,15 @@
       "El CPI y número de instrucciones pueden cambiar.",
       "El tiempo depende de los tres factores."
     ],
-    "latex": "T=\\frac{N\\cdot CPI}{f}"
+    "latex": "T=\\frac{N\\cdot CPI}{f}",
+    "feedback": "La frecuencia no determina por sí sola el rendimiento. Si el CPI aumenta en mayor proporción que la frecuencia, el tiempo puede aumentar, incluso con el mismo programa.",
+    "steps": [
+      "Comparar N, CPI y frecuencia.",
+      "Usar la relación de tiempo de CPU para comprobar el efecto conjunto."
+    ],
+    "errors": [
+      "Comparar GHz de procesadores distintos no basta."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -536,6 +718,14 @@
       "Existen fallos obligatorios, de capacidad y conflicto.",
       "La frecuencia no reemplaza la localidad.",
       "La caché almacena bloques o líneas."
+    ],
+    "feedback": "La localidad espacial permite aprovechar una transferencia por bloque: al solicitar una dirección se cargan también bytes cercanos, que podrían reutilizarse pronto. No garantiza que todos los accesos sean aciertos.",
+    "steps": [
+      "Distinguir dirección solicitada de bloque completo.",
+      "Relacionar accesos próximos con la reutilización del bloque."
+    ],
+    "errors": [
+      "No confundir localidad espacial con temporal."
     ]
   },
   {
@@ -547,13 +737,18 @@
     "unit": "Segmentación",
     "type": "development",
     "prompt": "Explica un conflicto estructural entre Fetch y Execute y propone dos soluciones.",
-    "model": "Si ambas etapas solicitan la misma memoria de un solo puerto, no pueden acceder simultáneamente. Se puede detener el cauce o separar los recursos de instrucciones y datos.",
+    "model": "En el modelo F-D-E, Fetch lee la próxima instrucción mientras Execute puede leer o escribir datos. Con un solo puerto, las solicitudes no pueden satisfacerse simultáneamente. El control puede detener una etapa o utilizar memorias de instrucciones y datos separadas, o un recurso multipuerto.",
     "criteria": [
       "Identifica el recurso compartido.",
       "Explica por qué no pueden coexistir los accesos.",
       "Propone detención y separación o multipuerto."
     ],
-    "diagram": "stall"
+    "diagram": "stall",
+    "steps": [
+      "Identificar las etapas concurrentes.",
+      "Explicar la limitación física.",
+      "Proponer dos soluciones y sus efectos."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -566,8 +761,16 @@
     "prompt": "El 80 % de un programa puede ejecutarse en paralelo. Calcula la aceleración ideal con cuatro procesadores.",
     "correct": 2.5,
     "tolerance": 0.001,
-    "feedback": "La parte secuencial consume 0,2 y la paralela 0,8/4.",
-    "latex": "S=\\frac{1}{0.2+0.8/4}=2.5"
+    "feedback": "La parte secuencial no se divide entre procesadores. Solo se reparte el 80% paralelizable, bajo el supuesto de paralelismo ideal sin sobrecostos.",
+    "latex": "S(4)=\\frac{1}{0{,}2+0{,}8/4}=2{,}5",
+    "steps": [
+      "Fracción secuencial: 0,2.",
+      "Fracción paralela por procesador: 0,8/4=0,2.",
+      "Tiempo normalizado: 0,4; aceleración: 2,5."
+    ],
+    "errors": [
+      "No multiplicar directamente el porcentaje paralelo por el número de procesadores."
+    ]
   },
   {
     "subject": "Arquitectura y Organización",
@@ -578,12 +781,314 @@
     "unit": "ARMv7",
     "type": "development",
     "prompt": "Explica cómo distinguir una carga de byte de una carga de palabra en una instrucción A32 de transferencia simple.",
-    "model": "El bit L identifica carga o almacenamiento y B distingue byte de palabra. L=1 y B=1 identifican LDRB; L=1 y B=0 identifican LDR.",
+    "model": "En el formato A32 de transferencia simple, L determina si se carga (1) o almacena (0), B determina byte (1) o palabra (0), Rn identifica la base y Rd el registro de datos. LDRB carga ocho bits extendidos con ceros a 32; LDR carga una palabra de 32 bits.",
     "criteria": [
       "Identifica L y B.",
       "Distingue ocho y 32 bits.",
       "Explica registro base y destino."
     ],
-    "diagram": "bits"
+    "diagram": "bits",
+    "steps": [
+      "Identificar el formato de transferencia.",
+      "Leer los bits L y B.",
+      "Interpretar Rn, Rd y el offset."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-latency-pipeline",
+    "unit": "Rendimiento",
+    "type": "single",
+    "prompt": "Un cauce de cuatro etapas de 2 ns completa una instrucción cada 2 ns cuando está lleno. ¿Cuál es la latencia individual ideal y su productividad sostenida?",
+    "options": [
+      "2 ns y 500 millones/s",
+      "8 ns y 125 millones/s",
+      "8 ns y 500 millones/s",
+      "4 ns y 250 millones/s"
+    ],
+    "correct": 2,
+    "explanations": [
+      "2 ns es el intervalo entre resultados, no la latencia de atravesar cuatro etapas.",
+      "8 ns es correcto para latencia, pero la productividad no es su inverso en un cauce lleno.",
+      "Cada instrucción atraviesa cuatro etapas y el cauce entrega una por ciclo.",
+      "No se deducen esos valores de las cuatro etapas de 2 ns."
+    ],
+    "feedback": "La segmentación superpone instrucciones, por lo que el intervalo entre resultados puede ser menor que la latencia.",
+    "latex": "L=4\\cdot2\\,ns=8\\,ns,\\qquad X=\\frac{1}{2\\,ns}=5\\cdot10^8\\,s^{-1}",
+    "steps": [
+      "Sumar los tiempos de las etapas para la latencia.",
+      "Invertir el intervalo entre resultados para la productividad."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-ipc",
+    "unit": "Rendimiento",
+    "type": "single",
+    "prompt": "Un procesador termina 2400 instrucciones en 1600 ciclos. ¿Qué interpretación es correcta?",
+    "options": [
+      "CPI=1,5 e IPC=2/3",
+      "IPC=1,5 y CPI=2/3",
+      "IPC=2400 y CPI=1600",
+      "Un CPI menor que 1 es imposible"
+    ],
+    "correct": 1,
+    "explanations": [
+      "Intercambia las dos razones.",
+      "IPC divide instrucciones por ciclos; CPI realiza la operación inversa.",
+      "Los totales no son tasas promedio.",
+      "Un procesador superescalar puede completar más de una instrucción por ciclo."
+    ],
+    "feedback": "Ambas métricas se calculan sobre el mismo conjunto de instrucciones y ciclos; son recíprocas.",
+    "latex": "IPC=\\frac{2400}{1600}=1{,}5,\\qquad CPI=\\frac{1600}{2400}=\\frac23",
+    "steps": [
+      "Identificar las unidades de cada razón.",
+      "Dividir y comprobar que su producto es uno."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-word-address",
+    "unit": "Memoria",
+    "type": "single",
+    "prompt": "Una memoria direccionable por palabra de 32 bits usa direcciones de 16 bits. ¿Cuál es su capacidad?",
+    "options": [
+      "64 KiB",
+      "256 KiB",
+      "32 KiB",
+      "2 MiB"
+    ],
+    "correct": 1,
+    "explanations": [
+      "Sería el resultado si cada dirección identificara un byte.",
+      "Cada dirección identifica cuatro bytes: 65536×4.",
+      "Confunde el tamaño de palabra con la cantidad de posiciones.",
+      "Ese tamaño exigiría más posiciones o una unidad mayor."
+    ],
+    "feedback": "En direccionamiento por palabra, aumentar la dirección en uno avanza una palabra completa.",
+    "latex": "2^{16}\\cdot\\frac{32}{8}\\,\\mathrm{B}=2^{18}\\,\\mathrm{B}=256\\,\\mathrm{KiB}",
+    "steps": [
+      "Calcular las posiciones.",
+      "Convertir 32 bits a cuatro bytes.",
+      "Multiplicar y convertir a KiB."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-waw",
+    "unit": "Dependencias",
+    "type": "single",
+    "prompt": "Considera MOV R2,#5; ADD R2,R4,R7. ¿Qué dependencia existe sobre R2?",
+    "options": [
+      "RAW",
+      "WAR",
+      "WAW",
+      "Ninguna"
+    ],
+    "correct": 2,
+    "explanations": [
+      "La segunda instrucción no lee R2.",
+      "La primera tampoco lee R2.",
+      "Ambas escriben R2; el orden final de escrituras debe preservarse.",
+      "La coincidencia de destinos sí importa."
+    ],
+    "feedback": "Una WAW es una dependencia de salida: el resultado arquitectónico final debe corresponder a la última escritura en orden de programa.",
+    "latex": null,
+    "steps": [
+      "Identificar los registros destino de ambas instrucciones.",
+      "Comprobar que ninguna lee R2.",
+      "Clasificar como WAW."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-cache-amat",
+    "unit": "Memoria",
+    "type": "single",
+    "prompt": "Una caché tiene tiempo de acierto de 2 ns, tasa de fallos de 5% y penalización adicional de 80 ns. ¿Cuál es el tiempo medio de acceso?",
+    "options": [
+      "4 ns",
+      "6 ns",
+      "82 ns",
+      "2 ns"
+    ],
+    "correct": 1,
+    "explanations": [
+      "4 ns es solo la penalización promedio adicional.",
+      "Se suman 2 ns de consulta y 4 ns de penalización esperada.",
+      "Corresponde a un acceso que falla, no al promedio.",
+      "Ignora los fallos."
+    ],
+    "feedback": "El tiempo de consulta se paga en cada acceso; la penalización adicional se paga únicamente en los fallos.",
+    "latex": "AMAT=t_h+mP=2+0{,}05\\cdot80=6\\,ns",
+    "steps": [
+      "Convertir 5% a 0,05.",
+      "Calcular el costo adicional promedio.",
+      "Sumar el tiempo de acierto."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-flags-signed",
+    "unit": "ARMv7",
+    "type": "single",
+    "prompt": "Después de CMP en A32, ¿qué condición representa una comparación estrictamente menor con signo?",
+    "options": [
+      "C=0",
+      "Z=1",
+      "N≠V",
+      "N=V"
+    ],
+    "correct": 2,
+    "explanations": [
+      "C=0 corresponde a menor sin signo (LO/CC).",
+      "Z=1 representa igualdad.",
+      "LT verifica N distinto de V, corrigiendo el efecto del desbordamiento.",
+      "N=V representa GE, mayor o igual con signo."
+    ],
+    "feedback": "CMP actualiza banderas como una resta sin conservar el resultado. Para comparar con signo no basta con observar N, porque un desbordamiento puede invertir la interpretación del signo.",
+    "latex": "\\mathrm{LT}\\iff N\\ne V",
+    "steps": [
+      "Identificar que la comparación es con signo.",
+      "Consultar la condición LT.",
+      "Distinguirla de LO, que usa C."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-load-store",
+    "unit": "ARMv7",
+    "type": "single",
+    "prompt": "¿Cuál es el efecto de STR R5,[R2,#4] en A32 sin write-back?",
+    "options": [
+      "R5 recibe memoria[R2+4]",
+      "Se escribe R5 en memoria[R2+4] y R2 no cambia",
+      "R2 aumenta cuatro y R5 cambia",
+      "Se escribe R2 en memoria[R5+4]"
+    ],
+    "correct": 1,
+    "explanations": [
+      "Describe una carga LDR.",
+      "STR almacena el valor de R5 en la dirección efectiva R2+4; no hay actualización de base.",
+      "No aparece el sufijo de write-back ni postindexación.",
+      "Intercambia el registro de datos con el registro base."
+    ],
+    "feedback": "El offset modifica la dirección efectiva utilizada en el acceso, no necesariamente el registro base.",
+    "latex": "\\mathrm{Mem}_{32}[R2+4]\\gets R5",
+    "steps": [
+      "Identificar STR como escritura.",
+      "Calcular la dirección base más offset.",
+      "Verificar que no existe write-back."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-speedup",
+    "unit": "Rendimiento",
+    "type": "single",
+    "prompt": "Una mejora reduce un tiempo de ejecución de 12 s a 8 s. ¿Cuál es el speedup?",
+    "options": [
+      "0,67",
+      "4",
+      "1,5",
+      "50"
+    ],
+    "correct": 2,
+    "explanations": [
+      "Es el tiempo nuevo dividido por el original.",
+      "Es la diferencia absoluta en segundos.",
+      "La aceleración es tiempo original dividido por tiempo nuevo.",
+      "No es una razón válida; confunde porcentaje con factor."
+    ],
+    "feedback": "El speedup mide cuántas veces más rápido termina la tarea, no cuántos segundos ahorra.",
+    "latex": "S=\\frac{T_{\\mathrm{original}}}{T_{\\mathrm{nuevo}}}=\\frac{12}{8}=1{,}5",
+    "steps": [
+      "Dividir 12 por 8.",
+      "Interpretar como 1,5 veces la velocidad original."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-branch-encoding",
+    "unit": "ARMv7",
+    "type": "single",
+    "prompt": "En una instrucción A32 de transferencia simple, I=0, B=1 y L=0. ¿Qué operación indican estos campos?",
+    "options": [
+      "LDR con offset de registro",
+      "STRB con offset inmediato",
+      "LDRB con offset inmediato",
+      "STR de palabra"
+    ],
+    "correct": 1,
+    "explanations": [
+      "I=0 indica offset inmediato y L=0 almacenamiento.",
+      "L=0 es almacenamiento, B=1 byte, I=0 inmediato.",
+      "L=0 descarta carga.",
+      "B=1 descarta acceso de palabra."
+    ],
+    "feedback": "Los campos deben interpretarse conjuntamente según el formato de transferencia simple.",
+    "latex": null,
+    "steps": [
+      "I=0: desplazamiento inmediato.",
+      "B=1: byte.",
+      "L=0: almacenar."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original de práctica conceptual; no corresponde a una transcripción de pauta.",
+    "id": "arq-cache-conflict",
+    "unit": "Memoria",
+    "type": "single",
+    "prompt": "Dos bloques distintos se alternan repetidamente y se mapean a la misma línea de una caché directa, aunque la caché tiene espacio libre en otras líneas. ¿Qué tipo de fallo predomina tras los primeros accesos?",
+    "options": [
+      "Obligatorio",
+      "Capacidad",
+      "Conflicto",
+      "De página necesariamente"
+    ],
+    "correct": 2,
+    "explanations": [
+      "Los fallos obligatorios corresponden al primer acceso a cada bloque.",
+      "No se debe a que todo el conjunto de trabajo supere la capacidad.",
+      "Ambos bloques compiten por la misma línea debido a la función de mapeo.",
+      "El ejercicio trata caché, no necesariamente memoria virtual."
+    ],
+    "feedback": "Una caché directa limita cada bloque a una línea particular. La alternancia provoca reemplazos repetidos aunque otras líneas estén vacías.",
+    "latex": null,
+    "steps": [
+      "Identificar que ambas direcciones comparten índice.",
+      "Observar que cada acceso expulsa el bloque anterior.",
+      "Clasificar los fallos repetidos como conflictos."
+    ]
   }
 ]
