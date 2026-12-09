@@ -1,6 +1,6 @@
 const crypto=require("node:crypto");
 const hash=s=>crypto.createHash("sha256").update(s).digest();
-const providers=()=>({openai:{key:process.env.OPENAI_API_KEY,model:process.env.STUDY_AI_MODEL},gemini:{key:process.env.GEMINI_API_KEY,model:process.env.GEMINI_MODEL},claude:{key:process.env.ANTHROPIC_API_KEY,model:process.env.CLAUDE_MODEL}});
+const providers=()=>({openai:{key:process.env.OPENAI_API_KEY,model:process.env.STUDY_AI_MODEL},gemini:{key:null,model:null},claude:{key:process.env.ANTHROPIC_API_KEY,model:process.env.CLAUDE_MODEL}});
 module.exports=async function(req,res){
  res.setHeader("Cache-Control","no-store");
  if(req.method==="GET")return res.status(200).json({available:Object.entries(providers()).filter(([k,v])=>v.key&&v.model&&process.env.STUDY_AI_ACCESS_CODE?.length>=16&&process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY).map(([k])=>k)});
