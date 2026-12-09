@@ -9,3 +9,6 @@ Banco inicial: 25 ejercicios; no constituye cobertura íntegra de los siete PDF.
 
 ## Biblioteca de bancos
 El preset Arquitectura se incluye en public/presets/architecture.json. Los bancos importados se guardan independientemente y pueden seleccionarse, renombrarse, exportarse o retirarse. El formato recomendado es un objeto con name, description y questions (arreglo); también se admiten los arreglos antiguos. Los datos se guardan en este navegador, no en GitHub ni en un servidor. La interfaz permite copiar instrucciones para generar bancos compatibles en ChatGPT. Los IDs deben ser únicos entre todos los bancos.
+
+## Fórmulas en contenido
+Se admiten delimitadores LaTeX en enunciados, opciones y explicaciones; las barras invertidas deben escaparse en JSON. El campo latex sigue siendo una fórmula independiente sin delimitadores.

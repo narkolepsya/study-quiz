@@ -178,10 +178,10 @@
     "difficulty": "intermedia",
     "prompt": "¿Qué hace LDRBNE R8,[R3] en ARM A32?",
     "options": [
-      "Escribe un byte en memoria si Z=0",
-      "Lee una palabra si Z=0",
-      "Lee un byte si Z=1",
-      "Lee un byte si Z=0"
+      "Escribe un byte en memoria si \\(Z=0\\)",
+      "Lee una palabra si \\(Z=0\\)",
+      "Lee un byte si \\(Z=1\\)",
+      "Lee un byte si \\(Z=0\\)"
     ],
     "correct": 3,
     "explanations": [
@@ -483,7 +483,7 @@
     "subject": "Arquitectura y Organización",
     "unit": "Rendimiento",
     "difficulty": "intermedia",
-    "prompt": "Dos procesadores ejecutan las mismas 1000 instrucciones. A tiene 2 GHz y CPI=2; B tiene 1 GHz y CPI=0,8. ¿Cuál termina antes?",
+    "prompt": "Dos procesadores ejecutan las mismas 1000 instrucciones. A tiene \\(2\\,\\mathrm{GHz}\\) y \\(\\mathrm{CPI}=2\\); B tiene \\(1\\,\\mathrm{GHz}\\) y \\(\\mathrm{CPI}=0{,}8\\). ¿Cuál termina antes?",
     "options": [
       "A",
       "B",
@@ -549,10 +549,10 @@
     "subject": "Arquitectura y Organización",
     "unit": "ARMv7",
     "difficulty": "intermedia",
-    "prompt": "En una pila descendente completa A32, PUSH {R4} con SP=0x1000, ¿qué ocurre?",
+    "prompt": "En una pila descendente completa A32, PUSH {R4} con \\(SP=\\mathtt{0x1000}\\), ¿qué ocurre?",
     "options": [
-      "SP=0x0FFC y se almacena R4 allí",
-      "SP=0x1004 y se almacena R4",
+      "\\(SP=\\mathtt{0x0FFC}\\) y se almacena R4 allí",
+      "\\(SP=\\mathtt{0x1004}\\) y se almacena R4",
       "R4 se carga desde memoria",
       "SP permanece igual"
     ],
@@ -585,10 +585,10 @@
     "difficulty": "avanzada",
     "prompt": "En una codificación de desplazamiento con signo de 24 bits en complemento a dos, ¿cuál es el máximo valor positivo del campo antes de cualquier escalado?",
     "options": [
-      "2²⁴−1",
-      "2²³",
-      "2²³−1",
-      "−2²³"
+      "\\(2^{24}-1\\)",
+      "\\(2^{23}\\)",
+      "\\(2^{23}-1\\)",
+      "\\(-2^{23}\\)"
     ],
     "correct": 2,
     "explanations": [
@@ -833,10 +833,10 @@
     "type": "single",
     "prompt": "Un procesador termina 2400 instrucciones en 1600 ciclos. ¿Qué interpretación es correcta?",
     "options": [
-      "CPI=1,5 e IPC=2/3",
-      "IPC=1,5 y CPI=2/3",
-      "IPC=2400 y CPI=1600",
-      "Un CPI menor que 1 es imposible"
+      "\\( \\mathrm{CPI}=1{,}5 \\) e \\( \\mathrm{IPC}=\\frac{2}{3} \\)",
+      "\\( \\mathrm{IPC}=1{,}5 \\) y \\( \\mathrm{CPI}=\\frac{2}{3} \\)",
+      "\\( \\mathrm{IPC}=2400 \\) y \\( \\mathrm{CPI}=1600 \\)",
+      "Un \\( \\mathrm{CPI}<1 \\) es imposible"
     ],
     "correct": 1,
     "explanations": [
@@ -951,10 +951,10 @@
     "type": "single",
     "prompt": "Después de CMP en A32, ¿qué condición representa una comparación estrictamente menor con signo?",
     "options": [
-      "C=0",
-      "Z=1",
-      "N≠V",
-      "N=V"
+      "\\(C=0\\)",
+      "\\(Z=1\\)",
+      "\\(N\\ne V\\)",
+      "\\(N=V\\)"
     ],
     "correct": 2,
     "explanations": [
@@ -1038,7 +1038,7 @@
     "id": "arq-branch-encoding",
     "unit": "ARMv7",
     "type": "single",
-    "prompt": "En una instrucción A32 de transferencia simple, I=0, B=1 y L=0. ¿Qué operación indican estos campos?",
+    "prompt": "En una instrucción A32 de transferencia simple, \\(I=0\\), \\(B=1\\) y \\(L=0\\). ¿Qué operación indican estos campos?",
     "options": [
       "LDR con offset de registro",
       "STRB con offset inmediato",
