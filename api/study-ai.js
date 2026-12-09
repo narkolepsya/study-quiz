@@ -17,7 +17,7 @@ module.exports=async function(req,res){
  let key,model;
  if(personal){
    const token=req.headers?.["x-study-personal-key"];
-   if(typeof token!=="string"||token.length<16||token.length>512||!/^[A-Za-z0-9_-]+$/.test(token))return res.status(400).json({error:"Clave personal inválida."});
+   if(typeof token!=="string"||token.length<16||token.length>512||!/^[A-Za-z0-9._-]+$/.test(token))return res.status(400).json({error:"Clave personal inválida."});
    key=token;model=personalCfg.model;
  }else{
    if(!code||code.length<16||!url||!service)return res.status(503).json({error:"IA aún no configurada por el administrador."});
