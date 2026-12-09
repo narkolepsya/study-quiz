@@ -86,3 +86,5 @@ button:not(.primary),select,input[type=text],input[type=number],textarea,.option
 #aiSource{min-height:110px}#aiNotice button{margin:5px 8px 5px 0}.reason-review ul{overflow-wrap:anywhere}
 
 #sourceStatus{font-size:13px;overflow-wrap:anywhere}.ai-review-output{margin-top:14px;overflow-wrap:anywhere}.ai-review-output:empty{display:none}.ai-review-output h4{margin:12px 0 8px}.ai-review-output li{margin:6px 0}
+
+#usagePanel{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:12px}#usageCode{display:block;width:100%;padding:9px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--control-line,var(--line));border-radius:8px}#usageResult progress{width:100%;accent-color:var(--accent)}#usageResult dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#usageResult dd{margin:0;font-weight:600}
