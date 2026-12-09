@@ -850,7 +850,17 @@
     "steps": [
       "Identificar las unidades de cada razón.",
       "Dividir y comprobar que su producto es uno."
-    ]
+    ],
+    "justification": {
+      "required": true,
+      "prompt": "Explica cómo calculaste ambas métricas y qué significan.",
+      "model": "El IPC es \\(2400/1600=1{,}5\\) instrucciones por ciclo; el CPI es \\(\\frac{1600}{2400}=\\frac23\\) ciclos por instrucción. Son recíprocos para el mismo conjunto de instrucciones y ciclos.",
+      "criteria": [
+        "Calcula IPC como instrucciones divididas por ciclos.",
+        "Calcula CPI como ciclos divididos por instrucciones.",
+        "Distingue las unidades e interpreta el resultado."
+      ]
+    }
   },
   {
     "subject": "Arquitectura y Organización",
