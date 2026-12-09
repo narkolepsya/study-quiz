@@ -161,3 +161,6 @@ body[data-screen=workspace] #siteFooter,body[data-screen=friendsDialog] #siteFoo
 #profileDialog #avatarNotice:empty{display:none}
 @media(max-width:880px){#friendsDialog .room-layout,#workspace:not(.filters-hidden){grid-template-columns:minmax(0,1fr)}.settings-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.quiz-content .option .option-selection{width:16px;height:16px;flex-basis:16px}.result-score{padding:12px}.dependency-flow>.action-icon{display:none}}
+
+/* Current question and rich procedural text */
+.quiz-content .nav [aria-current=step]{outline:2px solid var(--accent);outline-offset:1px;font-weight:750}.quiz-content .nav .answered{background:var(--soft);color:var(--ink)}.quiz-content .concept-step-text{min-width:0;overflow-wrap:anywhere}.quiz-content .concept-step-text .inline-math-block{max-width:100%;overflow-x:auto}.quiz-content .option-content .inline-math-block{max-width:100%;overflow-x:auto}
