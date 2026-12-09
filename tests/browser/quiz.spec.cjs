@@ -54,3 +54,13 @@ test("room setup fits narrow screens",async({page})=>{
   await expect(page.locator("#library")).toBeVisible();
  }
 });
+
+test("shared editor creates a numeric bank and reopens it",async({page})=>{
+ await library(page);await page.locator("#addQuiz").click();await expect(page.locator("#bankEditor")).toBeVisible();
+ await page.locator("#editorName").fill("Banco de prueba");await page.locator("#editorNew").click();
+ const q=page.locator("#editorQuestion");await q.getByLabel("Materia",{exact:true}).fill("Matemática");await q.getByLabel("Unidad",{exact:true}).fill("Números");await q.getByLabel("Enunciado",{exact:true}).fill("¿Cuánto es 2+2?");await q.getByLabel("Tipo de pregunta").selectOption("numeric");await q.getByLabel("Respuesta numérica").fill("4");await q.getByLabel("Tolerancia").fill("0");
+ await page.locator("#editorSave").click();await expect(page.locator("#bankEditor")).not.toBeVisible();const card=page.locator("#bankCards .bank-card").filter({hasText:"Banco de prueba"});await expect(card).toBeVisible();await card.locator("summary").click();await card.getByRole("button",{name:"Editar preguntas"}).click();await expect(q.getByLabel("Respuesta numérica")).toHaveValue("4");await page.locator("#editorClose").click();
+});
+test("quick settings synchronize with full configuration",async({page})=>{
+ await library(page);await page.locator("#quickSettings").click();await expect(page.locator("#quickPanel")).toBeVisible();await page.locator("#quickPalette").getByRole("button",{name:"Salvia"}).click();await expect(page.locator("html")).toHaveAttribute("data-palette","sage");await page.locator("#quickReading").selectOption("large");await page.locator("#quickFullSettings").click();await expect(page.locator("#settingsDialog")).toBeVisible();await expect(page.locator("#readingSize")).toHaveValue("large");await expect(page.locator("#palette")).toHaveValue("sage");await expect(page.locator("#quickPanel")).not.toBeVisible();await noOverflow(page);
+});

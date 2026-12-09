@@ -166,3 +166,26 @@ body[data-screen=workspace] #siteFooter,body[data-screen=friendsDialog] #siteFoo
 .quiz-content .nav [aria-current=step]{outline:2px solid var(--accent);outline-offset:1px;font-weight:750}.quiz-content .nav .answered{background:var(--soft);color:var(--ink)}.quiz-content .concept-step-text{min-width:0;overflow-wrap:anywhere}.quiz-content .concept-step-text .inline-math-block{max-width:100%;overflow-x:auto}.quiz-content .option-content .inline-math-block{max-width:100%;overflow-x:auto}
 
 .saved-quiz-tools{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.saved-quiz-tools summary{font-weight:650;cursor:pointer}.saved-quiz-item{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.saved-quiz-item .actions{display:flex;flex-wrap:wrap;gap:6px}.saved-quiz-item .actions button{font-size:12px;padding:7px 10px}.saved-quiz-tools p{font-size:13px}
+
+/* Shared bank editor and compact quick settings. */
+.library-create-actions,.editor-tools,.editor-footer,.room-editor-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}
+#bankEditor{width:min(1000px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);padding:var(--panel-padding);overflow:auto;scrollbar-gutter:stable;border-radius:var(--panel-radius)}
+.editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.editor-heading h2,.editor-heading p{margin:0 0 8px}
+.editor-meta,.editor-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.editor-tools{margin:14px 0}.editor-import{flex:1 1 220px;min-width:0}
+.editor-grid{display:grid;grid-template-columns:minmax(140px,205px) minmax(0,1fr);gap:16px;align-items:start}
+.editor-grid aside{min-width:0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);position:static;max-height:none;overflow:visible}
+#editorQuestions{display:grid;gap:6px}#editorQuestions button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:13px}#editorQuestions button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);box-shadow:inset 2px 0 var(--accent)}
+#editorQuestion{min-width:0}#editorQuestion label{display:block;margin-bottom:8px}#editorQuestion .toggle-row,#editorQuestion .editor-correct{display:flex;align-items:center;gap:8px}
+.editor-response{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--control-radius);margin-top:12px}
+.editor-option{padding:10px 0;border-top:1px solid var(--line)}.editor-option:first-of-type{border-top:0}.editor-option textarea{min-height:65px}.editor-preview{padding:12px;overflow-wrap:anywhere}
+.editor-footer{justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px}.editor-dialog #editorStatus:not(:empty){color:var(--ink);padding:10px;background:var(--soft);border-radius:8px}
+.quick-controls{position:relative;flex:none}.quick-panel{position:fixed;z-index:90;inset-block-start:72px;inset-inline-end:12px;width:min(350px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow:auto;padding:14px;background:var(--paper);border:1px solid var(--control-line);border-radius:var(--panel-radius);box-shadow:0 12px 35px #0004;display:grid;gap:12px}
+html.decorative .quick-panel{background:var(--surface-decoration)}
+.quick-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.quick-heading button{display:grid;place-items:center;min-height:36px;width:36px;padding:4px}
+.quick-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-tiles button{display:grid;gap:4px;text-align:left;padding:11px;background:var(--bg);color:var(--ink);border:1px solid var(--control-line);border-radius:var(--panel-radius)}.quick-tiles button small{color:var(--muted);font-size:12px}.quick-tiles button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.quick-tiles button[aria-pressed=true] strong{color:var(--accent)}
+.quick-volume output{float:right;color:var(--muted)}.quick-volume input{display:block;width:100%}.quick-palette-label{font-size:13px;font-weight:650}.quick-panel .swatches{margin:0;display:flex;flex-wrap:wrap}
+.quick-panel #quickFullSettings{width:100%}
+body.study-focus[data-screen=workspace] #workspaceToolbar{opacity:.65}body.study-focus[data-screen=workspace] #workspaceToolbar:hover,body.study-focus[data-screen=workspace] #workspaceToolbar:focus-within{opacity:1}body.study-focus[data-screen=workspace] #stats,body.study-focus[data-screen=friendsDialog] #stats{visibility:hidden}body.study-focus .celebration{display:none}
+html:not(.no-motion) .quick-panel:not([hidden]){animation:quick-enter 160ms ease-out}@keyframes quick-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid aside{padding:8px}#editorQuestions{display:flex;flex-wrap:wrap}#editorQuestions button{flex:1 1 130px}.quick-panel{inset-block-start:12px;max-height:calc(100dvh - 90px)}}@media(prefers-reduced-motion:reduce){.quick-panel{animation:none!important}}
