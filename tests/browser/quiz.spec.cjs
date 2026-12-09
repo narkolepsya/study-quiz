@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
 test.beforeEach(async({page})=>{
  await page.route("https://**/*",route=>route.abort());
- await page.addInitScript(()=>{localStorage.setItem("sq-prefs",JSON.stringify({motion:false}));});
+ await page.addInitScript(()=>{localStorage.setItem("sq-personalization",JSON.stringify({motion:false}));});
  await page.goto("/");
  await page.locator("#libraryLoading").waitFor({state:"hidden"});
 });
