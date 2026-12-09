@@ -97,3 +97,5 @@ function aiPrompt(){const n=Math.max(1,Math.min(200,Number($("aiCount").value)||
 $("aiBuilder").onclick=()=>$("aiDialog").showModal();$("closeAI").onclick=()=>$("aiDialog").close();$("copyAI").onclick=async()=>{try{await navigator.clipboard.writeText(aiPrompt());$("aiNotice").textContent="Solicitud copiada. Pégala en tu asistente."}catch{$("aiNotice").replaceChildren(el("pre",aiPrompt()))}};
 function openAssistant(url){window.open(url,"_blank","noopener,noreferrer");navigator.clipboard?.writeText(aiPrompt()).then(()=>$("aiNotice").textContent="Solicitud copiada; pégala en el chat y adjunta tus documentos.").catch(()=>$("aiNotice").replaceChildren(el("pre",aiPrompt())))}
 $("openChatGPT").onclick=()=>openAssistant("https://chatgpt.com/");$("openGemini").onclick=()=>openAssistant("https://gemini.google.com/");$("importAI").onclick=()=>{$("aiDialog").close();$("import").click()};
+
+$("friendsLink").onclick=()=>$("friendsDialog").showModal();$("closeFriends").onclick=$("doneFriends").onclick=()=>$("friendsDialog").close();
