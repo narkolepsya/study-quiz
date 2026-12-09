@@ -38,12 +38,23 @@ begin
  begin perform public.competitive_round_solution(rid,'two');raise exception 'Unexpected future reveal';exception when raise_exception then if sqlerrm='Unexpected future reveal' then raise;end if;end;
 end $$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
-select public.advance_study_room(current_setting('test.room')::uuid,0,'active');
+select public.confirm_study_round(current_setting('test.room')::uuid,0,'one');
+do $$ begin
+ if (select current_question from public.rooms where id=current_setting('test.room')::uuid)<>0 then raise exception 'Advanced before all confirmations';end if;
+ if jsonb_array_length(public.study_room_progress(current_setting('test.room')::uuid)->'ready_ids')<>1 then raise exception 'Readiness not recorded';end if;
+end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+select public.confirm_study_round(current_setting('test.room')::uuid,0,'one');
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+
 select public.submit_study_answer(current_setting('test.room')::uuid,'two','2');
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
 select public.submit_study_answer(current_setting('test.room')::uuid,'two','2');
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
-select public.advance_study_room(current_setting('test.room')::uuid,1,'finished');
+select public.confirm_study_round(current_setting('test.room')::uuid,1,'two');
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+select public.confirm_study_round(current_setting('test.room')::uuid,1,'two');
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 do $$ begin
  if (select quiz->1->'correct' from public.rooms where id=current_setting('test.room')::uuid) is distinct from '2'::jsonb then raise exception 'Final solution not published';end if;
 end $$;
@@ -52,7 +63,7 @@ select public.save_room_quiz(current_setting('test.room')::uuid,'Saved competiti
 select set_config('test.collab',public.create_study_room('Test collaborative','[{"id":"a","type":"single","prompt":"A?","options":["A","B"],"correct":0}]','Host')::text,false);
 select public.advance_study_room(current_setting('test.collab')::uuid,0,'active');
 select public.submit_study_answer(current_setting('test.collab')::uuid,'a','0');
-select public.advance_study_room(current_setting('test.collab')::uuid,0,'finished');
+select public.confirm_study_round(current_setting('test.collab')::uuid,0,'a');
 do $$ begin
  if (select status from public.rooms where id=current_setting('test.collab')::uuid)<>'finished' then raise exception 'Collaborative regression';end if;
 end $$;
