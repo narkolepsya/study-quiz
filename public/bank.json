@@ -20,7 +20,10 @@
     ],
     "formula": "CPI = (200 + 3 − 1) / 200 = 1,01",
     "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado",
-    "diagram": "pipeline"
+    "diagram": "pipeline",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-branch",
@@ -42,7 +45,10 @@
       "Es la penalización de un fallo individual."
     ],
     "formula": "0,10 × 3 = 0,3 ciclos/salto",
-    "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado"
+    "source": "Pauta Examen 2024-2, p. 2; ejercicio adaptado",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-raw",
@@ -65,7 +71,10 @@
     ],
     "formula": "I1 escribe R4 → I2 lee R4",
     "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado",
-    "diagram": "raw"
+    "diagram": "raw",
+    "evaluation": "Solemne 2 2024-1",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-war",
@@ -87,7 +96,10 @@
       "Existe una antidependencia."
     ],
     "formula": "I1 lee R2 → I2 escribe R2",
-    "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado"
+    "source": "Solemne 2 2024-1, p. 3; ejercicio adaptado",
+    "evaluation": "Solemne 2 2024-1",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-rename",
@@ -109,7 +121,10 @@
       "No cambia los registros usados."
     ],
     "formula": "Renombrar el destino y sus consumidores, preservando el significado del código.",
-    "source": "Solemne 2 2024-1, p. 3"
+    "source": "Solemne 2 2024-1, p. 3",
+    "evaluation": "Solemne 2 2024-1",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Dependencias e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-ldr",
@@ -131,7 +146,10 @@
       "Lee ocho bits y los extiende con ceros al registro."
     ],
     "formula": "Si Z=0: R8 ← ZeroExtend(Mem8[R3])",
-    "source": "Solemne 2 2024-1, pp. 4–5; ejercicio adaptado"
+    "source": "Solemne 2 2024-1, pp. 4–5; ejercicio adaptado",
+    "evaluation": "Solemne 2 2024-1",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-flags",
@@ -153,7 +171,10 @@
       "EQ es una condición."
     ],
     "formula": "EQ ⇔ Z=1. Nota técnica: la pauta atribuye a ADD una actualización de Z que no corresponde a ADD sin S.",
-    "source": "Pauta Examen Final, p. 2; corrección técnica explícita"
+    "source": "Pauta Examen Final, p. 2; corrección técnica explícita",
+    "evaluation": "Pauta Examen Final",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-pc",
@@ -176,7 +197,10 @@
     ],
     "formula": "PC visible = dirección de instrucción + 8",
     "source": "Pauta Examen Final, p. 2",
-    "diagram": "pipeline"
+    "diagram": "pipeline",
+    "evaluation": "Pauta Examen Final",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-struct",
@@ -198,7 +222,10 @@
       "No necesariamente existe un salto."
     ],
     "formula": "Solución posible: separar recursos o detener el cauce.",
-    "source": "Pauta Examen 2024-2, p. 2"
+    "source": "Pauta Examen 2024-2, p. 2",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Segmentación e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-local",
@@ -220,7 +247,10 @@
       "No modifica la arquitectura de palabra."
     ],
     "formula": "Mayor probabilidad de encontrar la página residente.",
-    "source": "Pauta Examen 2024-2, pp. 2–3"
+    "source": "Pauta Examen 2024-2, pp. 2–3",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-numa",
@@ -242,7 +272,10 @@
       "Permite compartir memoria manteniendo coherencia de caché."
     ],
     "formula": "Acceso local y remoto con latencias distintas.",
-    "source": "Pauta Examen 2024-2, p. 3"
+    "source": "Pauta Examen 2024-2, p. 3",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-amdahl",
@@ -264,7 +297,10 @@
       "Solo sería ilimitada en el modelo ideal si toda la tarea fuera paralelizable."
     ],
     "formula": "S(N)=1/((1−p)+p/N); límite = 1/0,25 = 4",
-    "source": "Pauta Examen 2024-2, p. 3; ejercicio adaptado"
+    "source": "Pauta Examen 2024-2, p. 3; ejercicio adaptado",
+    "evaluation": "Pauta Examen 2024-2",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de Multiprocesadores e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-micro",
@@ -286,7 +322,10 @@
       "Pertenece al control microprogramado, no necesariamente a la ISA."
     ],
     "formula": "Ejemplo: MAR ← PC es una microoperación.",
-    "source": "Pauta Examen Final, p. 3; terminología aclarada"
+    "source": "Pauta Examen Final, p. 3; terminología aclarada",
+    "evaluation": "Pauta Examen Final",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Unidad de control e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-addr",
@@ -308,7 +347,9 @@
       "Correspondería a palabras de cuatro bytes."
     ],
     "formula": "Capacidad = 2¹² × 1 B = 4096 B",
-    "source": "Concepto del resumen mostrado en conversación; ejercicio nuevo"
+    "source": "Concepto del resumen mostrado en conversación; ejercicio nuevo",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Memoria e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-perf",
@@ -330,7 +371,9 @@
       "Se conocen instrucciones, frecuencia y CPI."
     ],
     "formula": "T = N × CPI / f; A = 1 μs, B = 0,8 μs",
-    "source": "Métricas del resumen mostrado en conversación; ejercicio nuevo"
+    "source": "Métricas del resumen mostrado en conversación; ejercicio nuevo",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-through",
@@ -352,7 +395,9 @@
       "Cuantifica la tasa de finalización."
     ],
     "formula": "Throughput = operaciones / tiempo",
-    "source": "Resumen conceptual mostrado en conversación"
+    "source": "Resumen conceptual mostrado en conversación",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de Rendimiento e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-push",
@@ -374,7 +419,10 @@
       "PUSH actualiza SP."
     ],
     "formula": "SP ← SP−4; Mem32[SP] ← R4",
-    "source": "Pauta Examen Final, p. 2; ejercicio adaptado"
+    "source": "Pauta Examen Final, p. 2; ejercicio adaptado",
+    "evaluation": "Pauta Examen Final",
+    "classification": "adaptada",
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
   },
   {
     "id": "arq-offset",
@@ -396,6 +444,146 @@
       "Es el mínimo negativo."
     ],
     "formula": "Máximo = 8 388 607. En B/BL A32 el campo se escala por cuatro; no confundir campo con desplazamiento en bytes.",
-    "source": "Pauta Examen Final, p. 3; precisión técnica"
+    "source": "Pauta Examen Final, p. 3; precisión técnica",
+    "evaluation": "Pauta Examen Final",
+    "classification": "nueva",
+    "hint": "Revisa el concepto de ARMv7 e identifica qué datos o condiciones son relevantes."
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-num-cpi",
+    "unit": "Segmentación",
+    "type": "numeric",
+    "prompt": "Un cauce ideal de 5 etapas ejecuta 80 instrucciones. Calcula el CPI incluyendo llenado.",
+    "correct": 1.05,
+    "tolerance": 0.0001,
+    "feedback": "Se necesitan N+k−1 ciclos si no hay detenciones.",
+    "latex": "\\frac{80+5-1}{80}=1.05",
+    "steps": [
+      "Ciclos: 84.",
+      "Dividir por 80 instrucciones."
+    ],
+    "hint": "La primera instrucción tarda cinco ciclos."
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-multi-deps",
+    "unit": "Dependencias",
+    "type": "multiple",
+    "prompt": "Marca todas las dependencias falsas de nombre.",
+    "options": [
+      "RAW",
+      "WAR",
+      "WAW",
+      "Dependencia verdadera"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanations": [
+      "RAW transmite un valor producido.",
+      "WAR puede eliminarse renombrando.",
+      "WAW puede eliminarse renombrando.",
+      "Es una dependencia de datos real."
+    ],
+    "feedback": "WAR y WAW se deben al nombre compartido, no al consumo del valor producido."
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-tf-cpi",
+    "unit": "Rendimiento",
+    "type": "tf",
+    "prompt": "Una frecuencia más alta siempre implica menor tiempo de ejecución, aun si el CPI cambia.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": 1,
+    "explanations": [
+      "El CPI y número de instrucciones pueden cambiar.",
+      "El tiempo depende de los tres factores."
+    ],
+    "latex": "T=\\frac{N\\cdot CPI}{f}"
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-tfr-cache",
+    "unit": "Memoria",
+    "type": "tf-reason",
+    "prompt": "La localidad espacial ayuda a la caché. Selecciona la afirmación con su fundamentación correcta.",
+    "options": [
+      "Verdadero: un bloque puede contener direcciones próximas que se usarán pronto.",
+      "Verdadero: elimina todos los fallos.",
+      "Falso: solo importa la frecuencia.",
+      "Falso: la caché no almacena bloques."
+    ],
+    "correct": 0,
+    "explanations": [
+      "La transferencia por bloques aprovecha accesos próximos.",
+      "Existen fallos obligatorios, de capacidad y conflicto.",
+      "La frecuencia no reemplaza la localidad.",
+      "La caché almacena bloques o líneas."
+    ]
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-dev-struct",
+    "unit": "Segmentación",
+    "type": "development",
+    "prompt": "Explica un conflicto estructural entre Fetch y Execute y propone dos soluciones.",
+    "model": "Si ambas etapas solicitan la misma memoria de un solo puerto, no pueden acceder simultáneamente. Se puede detener el cauce o separar los recursos de instrucciones y datos.",
+    "criteria": [
+      "Identifica el recurso compartido.",
+      "Explica por qué no pueden coexistir los accesos.",
+      "Propone detención y separación o multipuerto."
+    ],
+    "diagram": "stall"
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-num-amdahl",
+    "unit": "Multiprocesadores",
+    "type": "numeric",
+    "prompt": "El 80 % de un programa puede ejecutarse en paralelo. Calcula la aceleración ideal con cuatro procesadores.",
+    "correct": 2.5,
+    "tolerance": 0.001,
+    "feedback": "La parte secuencial consume 0,2 y la paralela 0,8/4.",
+    "latex": "S=\\frac{1}{0.2+0.8/4}=2.5"
+  },
+  {
+    "subject": "Arquitectura y Organización",
+    "difficulty": "intermedia",
+    "classification": "nueva",
+    "source": "Ejercicio original basado en conceptos de las pautas disponibles",
+    "id": "arq-dev-arm",
+    "unit": "ARMv7",
+    "type": "development",
+    "prompt": "Explica cómo distinguir una carga de byte de una carga de palabra en una instrucción A32 de transferencia simple.",
+    "model": "El bit L identifica carga o almacenamiento y B distingue byte de palabra. L=1 y B=1 identifican LDRB; L=1 y B=0 identifican LDR.",
+    "criteria": [
+      "Identifica L y B.",
+      "Distingue ocho y 32 bits.",
+      "Explica registro base y destino."
+    ],
+    "diagram": "bits"
   }
 ]
