@@ -84,3 +84,51 @@ html:not(.dark)[data-intensity="full"]{--swatch-lavender:#523474;--swatch-rose:#
 .swatches button[data-palette]{position:relative;border:1px solid var(--control-line);box-shadow:none;min-width:28px;min-height:28px;padding:0;transition:transform var(--duration-ui) var(--ease-ui)}
 .swatches button[data-palette][aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--control-line)}
 .swatches button[data-palette][aria-pressed=true]::after{content:"";position:absolute;top:46%;left:50%;width:9px;height:5px;border:solid var(--primary-text);border-width:0 0 2px 2px;transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* Question review and color-independent status. */
+html.colorblind:not(.dark){--good:#174e8a!important;--good-bg:#e5efff!important;--bad:#884006!important;--bad-bg:#fff0d9!important}
+html.colorblind.dark{--good:#b4d4ff!important;--good-bg:#1c3554!important;--bad:#ffcc91!important;--bad-bg:#4a3020!important}
+#panel .reason-block.reason-locked,#sharedQuestion .reason-block.reason-locked{padding:0;margin:0;border:0;background:none;min-width:0;max-width:100%}
+.saved-reason{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:12px 14px;margin:0;border-radius:8px;background:var(--bg);line-height:1.65}
+#panel .option-disclosure,#sharedQuestion .option-disclosure{border:1px solid var(--line);border-radius:8px;margin:4px 0 12px;background:var(--paper)}
+#panel .option-disclosure>summary,#sharedQuestion .option-disclosure>summary{padding:8px 12px;border-radius:7px}
+#panel .option-disclosure.explanation-right>summary,#sharedQuestion .option-disclosure.explanation-right>summary{color:var(--good);background:var(--good-bg)}
+#panel .option-disclosure.explanation-wrong>summary,#sharedQuestion .option-disclosure.explanation-wrong>summary{color:var(--bad);background:var(--bad-bg)}
+#panel .option-disclosure .disclosure-body,#sharedQuestion .option-disclosure .disclosure-body{padding:12px;overflow-wrap:anywhere}
+#panel .option-disclosure .disclosure-body p,#sharedQuestion .option-disclosure .disclosure-body p{margin:0}
+#sharedQuestion,#sharedQuestion .quiz-disclosure,#sharedQuestion .disclosure-body{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#sharedQuestion textarea{max-width:100%;min-width:0}
+#sharedResults .room-response.round-response{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;min-width:0;background:var(--paper)}
+#sharedResults .round-response.right{border-inline-start:4px solid var(--good)}
+#sharedResults .round-response.wrong{border-inline-start:4px solid var(--bad)}
+.room-result-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.room-result-head strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.room-result-status{font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);padding:4px 9px;border-radius:999px}
+.right .room-result-status{color:var(--good);background:var(--good-bg)}
+.wrong .room-result-status{color:var(--bad);background:var(--bad-bg)}
+.room-result-answer{margin:10px 0;overflow-wrap:anywhere}
+.room-group-overview{padding:10px 12px;border-radius:8px;background:var(--soft);font-weight:600}
+.room-avatar-stack{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;padding-inline-start:8px}
+#friendsDialog .room-avatar-stack .room-avatar{width:34px;height:34px;border:2px solid var(--paper);margin-inline-start:-8px;position:relative;overflow:visible}
+.room-avatar-stack .room-avatar.right{outline:2px solid var(--good);z-index:1}
+.room-avatar-stack .room-avatar.wrong{outline:2px solid var(--bad);z-index:1}
+.room-avatar-stack .room-avatar.pending{opacity:.55}
+.room-avatar-mark{position:absolute;right:-3px;bottom:-3px;border-radius:50%;min-width:15px;height:15px;font:700 10px/15px system-ui;text-align:center;background:var(--soft);color:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.room-avatar.right .room-avatar-mark{background:var(--good-bg);color:var(--good)}
+.room-avatar.wrong .room-avatar-mark{background:var(--bad-bg);color:var(--bad)}
+@media(hover:hover) and (pointer:fine){
+#panel button:not(.primary):not(:disabled):not(.active):hover,#friendsDialog button:not(.primary):not(:disabled):not(.active):hover,.settings-content button:not(:disabled):hover,.bank-card button:not(:disabled):hover{background:var(--soft);border-color:var(--accent)}
+#panel details>summary:hover,#sharedStudy details>summary:hover{background:color-mix(in srgb,var(--soft) 85%,var(--accent));border-radius:7px}
+#sharedResults .round-response:hover{background:color-mix(in srgb,var(--paper) 90%,var(--soft))}
+}
+
+/* Active question uses the audited accent/on-accent pair, not a darkened approximation. */
+#workspace.quiz-active #panel .nav button[aria-current=step],#friendsDialog #sharedQuestion .room-round-nav [aria-current=step]{background:var(--accent)!important;color:var(--primary-text)!important;border:1px solid var(--accent);font-weight:800;box-shadow:none;outline:none}
+#workspace.quiz-active #panel .nav button[aria-current=step]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#workspace.quiz-active #panel .nav button:not([aria-current=step]),#friendsDialog #sharedQuestion .room-round-nav span:not([aria-current=step]){background:var(--paper);box-shadow:none;border:1px solid var(--control-line)}
+@media(hover:hover) and (pointer:fine){
+#workspace.quiz-active #panel .nav button:not([aria-current=step]):not(:disabled):hover{background:var(--soft)!important;border-color:var(--accent);color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+#panel .option:not(:disabled):not(.is-selected):not(.active):hover,#sharedQuestion .option:not(:disabled):not(.is-selected):not(.active):hover{background:var(--soft)!important;border-color:var(--accent)}
+#workspaceToolbar button:not(:disabled):not(.primary):hover,#friendsDialog button:not(:disabled):not(.primary):not(.active):hover,.settings-content button:not(:disabled):not(.primary):hover,.bank-card button:not(:disabled):not(.primary):hover{background:var(--soft);border-color:var(--accent)}
+button.primary:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--primary-text)}
+}
