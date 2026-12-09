@@ -1,0 +1,8 @@
+{
+  "name": "study-quiz-browser-tests",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@axe-core/playwright": "4.10.2"
+  }
+}
