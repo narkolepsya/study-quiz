@@ -1,2 +1,3 @@
-# study-quiz
-Página para hacer quizs de estudio
+# Study Quiz
+
+Aplicación estática de práctica académica. Incluye modo estudio, simulacro, repaso y bancos JSON importables. No requiere backend ni npm. En Vercel se utiliza el preset Other, directorio de salida public y sin comando de compilación. Los PDF de docs quedan fuera del sitio. El banco inicial contiene 18 preguntas de selección única. El esquema se encuentra en la plantilla descargable. El campo correct usa índice desde cero. El progreso se almacena en el navegador. Las fórmulas se presentan como texto matemático y los diagramas iniciales como tablas HTML. No se incluyen todavía corrección de desarrollo, temporizador ni renderizado LaTeX.
