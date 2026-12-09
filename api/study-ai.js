@@ -10,7 +10,7 @@ module.exports=async function(req,res){
  let b=req.body;
  try{if(typeof b==="string")b=JSON.parse(b)}catch{return res.status(400).json({error:"Solicitud inválida."})}
  if(!b||!["generate","review"].includes(b.action)||typeof b.prompt!=="string"||!b.prompt.trim()||b.prompt.length>40000)return res.status(400).json({error:"Solicitud inválida o demasiado extensa."});
- const personalProviders={"openai-personal":{provider:"openai",model:"gpt-4.1-mini"},"gemini-personal":{provider:"gemini",model:"gemini-3.5-flash-lite"}};
+ const personalProviders={"openai-personal":{provider:"openai",model:"gpt-4.1-mini"},"gemini-personal":{provider:"gemini",model:"gemini-3.8-flash"}};
  const personalCfg=typeof b.provider==="string"&&Object.hasOwn(personalProviders,b.provider)?personalProviders[b.provider]:null;
  const personal=!!personalCfg,provider=personal?personalCfg.provider:b.provider||"openai";
  if(!Object.hasOwn(providers(),provider))return res.status(400).json({error:"Proveedor inválido."});
