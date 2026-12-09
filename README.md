@@ -7,7 +7,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-282432?style=flat-square&logo=supabase)
 ![KaTeX](https://img.shields.io/badge/KaTeX-282432?style=flat-square)
 
-**Una plataforma de estudio interactivo para comprender, practicar y repasar.**
+**Aplicación web para crear cuestionarios, preparar simulacros y estudiar en grupo.**
 
 [Funciones](#funciones) · [Guía de uso](#guía-de-uso) · [Arquitectura](#arquitectura) · [Despliegue](#despliegue) · [Formato JSON](#formato-json)
 
