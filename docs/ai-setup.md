@@ -1,0 +1,7 @@
+# IA integrada (configuración opcional)
+La función Vercel usa OpenAI Responses API. Requiere un administrador autorizado para configurar una cuenta API y sus condiciones de uso; ChatGPT Plus no equivale a saldo API. No es necesario pagar ni activar IA para estudiar localmente.
+1. Aplicar supabase/migrations/20261209041000_ai_quota.sql.
+2. Configurar en Vercel Production OPENAI_API_KEY, STUDY_AI_MODEL (modelo compatible con Responses JSON), STUDY_AI_ACCESS_CODE (contraseña aleatoria de al menos 16 caracteres, distinta de la clave API). No compartir claves API. Compartir exclusivamente el código privado con personas autorizadas.
+3. Redeploy. Las variables SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY existentes son exclusivamente de servidor en esta función.
+Límite global UTC: 30 unidades/día y 200/mes; generar cuesta 5, revisar 1. Reserva atómica previa a la llamada, incluidos fallos. No representa dólares ni garantiza el costo total de otros servicios. Máximo 10 preguntas por generación, 40.000 caracteres de solicitud y salida limitada a 6000/1000 tokens. No hay reintentos automáticos. No guarda los apuntes en Supabase. El proveedor recibe el contenido autorizado y aplica sus propias políticas de tratamiento. Código de acceso en memoria de la pestaña, no localStorage.
+Pruebas pendientes: ejecutar SQL, validar claves/modelo, hacer una generación y revisión reales, comprobar cuota y errores. La revisión integrada solo está disponible en la fundamentación individual; corrección grupal y desarrollo independiente pendientes.
