@@ -205,6 +205,26 @@ body[data-screen=workspace] #siteFooter,body[data-screen=friendsDialog] #siteFoo
 #quickPanel #quickFullSettings .ui-icon{width:16px;height:16px;color:var(--accent)}
 @media(hover:hover) and (pointer:fine){#quickPanel .quick-tiles button:hover{transform:translateY(-1px);border-color:var(--control-line)}#quickPanel .segmented-options button:hover{background:var(--soft)}}
 html.high-contrast #quickPanel .quick-tiles button,html.high-contrast #quickPanel .segmented-options button{border-color:var(--control-line)}
-body.study-focus .hero-preview,body.study-focus .decor-orbit{visibility:hidden}body.study-focus[data-screen=workspace] #stats,body.study-focus[data-screen=friendsDialog] #stats{visibility:hidden}body.study-focus .celebration{display:none}
+body.study-focus-active #appRail,body.study-focus-active #stats,body.study-focus-active #studyFilters,body.study-focus-active #toggleFilters,body.study-focus-active #quickSound,body.study-focus-active .celebration,body.study-focus-active .room-cursor-settings{display:none!important}
+body.study-focus-active{padding-inline-start:0!important;padding-bottom:0!important}
+body.study-focus-active #workspace,body.study-focus-active #workspace:not(.filters-hidden){grid-template-columns:minmax(0,1fr);max-width:1120px}
+body.study-focus-active #friendsDialog .room-layout{grid-template-columns:minmax(0,1fr)}
+body.study-focus-active #friendsDialog .room-sidebar{display:flex;flex-wrap:wrap;gap:8px}
+body.study-focus-active #friendsDialog .room-sidebar>.room-module{flex:1 1 190px}
+body.study-focus-active #friendsDialog .room-sidebar>.room-module:first-child{display:none}
+body.study-focus-active #workspaceToolbar{max-width:1120px;justify-content:flex-end}
+body.study-focus-active #quickSettings{box-shadow:0 0 0 2px var(--accent)}
+body.study-focus-active .room-header-actions #saveCloudQuiz{display:none}
+body.study-focus-active #panel,body.study-focus-active #sharedStudy{scroll-margin-top:12px}
 html:not(.no-motion) .quick-panel:not([hidden]){animation:quick-enter 160ms ease-out}@keyframes quick-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid aside{padding:8px}#editorQuestions{display:flex;flex-wrap:wrap}#editorQuestions button{flex:1 1 130px}.quick-panel{inset-inline-end:8px;width:min(350px,calc(100vw - 16px))}}@media(prefers-reduced-motion:reduce){.quick-panel{animation:none!important}}
+
+/* Apply the quick-panel visual language to shared controls, without touching feedback semantics. */
+.bank-card,.room-module,.settings-content{border-color:var(--line);box-shadow:none}
+.bank-card .primary,.quiz-navigation .primary,.room-header-actions .primary,.result-actions .primary{background:var(--accent);color:var(--primary-text);border-color:transparent}
+.quiz-content .option[aria-pressed=true]:not(.right):not(.wrong){background:var(--soft);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.quiz-content .concept-disclosure>summary{background:var(--soft);color:var(--ink)}
+.quiz-content .concept-disclosure .disclosure-body>h4{border-top:0;padding-top:0;margin-top:22px}
+.quiz-content .math-card{background:var(--bg)}
+@media(hover:hover) and (pointer:fine){.bank-card button:not(:disabled):hover,.room-module button:not(:disabled):hover{border-color:var(--accent)}}
+html.high-contrast .bank-card,html.high-contrast .room-module{border-color:var(--control-line)}

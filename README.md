@@ -17,7 +17,7 @@
 
 | Área | Qué ofrece |
 | :--- | :--- |
-| **Biblioteca personal** | Importa bancos JSON, organiza por asignatura y exporta tus cuestionarios. Incluye un banco inicial de Arquitectura. |
+| **Biblioteca personal** | Crea, importa y organiza tus propios cuestionarios por asignatura. La biblioteca empieza vacía. |
 | **Práctica con retroalimentación** | Selección única y múltiple, verdadero/falso, cálculos y desarrollo. Explicaciones por alternativa, fórmulas y fundamentaciones. |
 | **Sesiones a medida** | Estudio, simulacro con temporizador, favoritos, pendientes y repaso de errores. Consulta historial y progreso local. |
 | **Estudiar juntos** | Crea una sala privada, comparte el código y responde en grupo. El anfitrión controla el avance; los cursores son opcionales. |
@@ -35,6 +35,8 @@
 La IA es opcional: requiere proveedores habilitados y acceso autorizado. Los PDF se procesan localmente para extraer texto; no incluye OCR ni interpretación visual de diagramas.
 
 ## Arquitectura
+
+El banco de ejemplo se conserva en [`tests/fixtures/architecture.json`](tests/fixtures/architecture.json) para pruebas e importación voluntaria. No se incluye como banco automático en producción.
 
 ```mermaid
 flowchart LR

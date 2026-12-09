@@ -1,8 +1,9 @@
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
+const fixture=require("../fixtures/architecture.json");
 test.beforeEach(async({page})=>{
  await page.route("https://**/*",route=>route.abort());
- await page.addInitScript(()=>{localStorage.setItem("sq-personalization",JSON.stringify({motion:false}));});
+ await page.addInitScript(questions=>{localStorage.setItem("sq-personalization",JSON.stringify({motion:false}));if(!localStorage.getItem("sq-collections"))localStorage.setItem("sq-collections",JSON.stringify([{id:"test-fixture",name:"Arquitectura de prueba",questions}]));},Array.isArray(fixture)?fixture:fixture.questions);
  await page.goto("/");
  await page.locator("#libraryLoading").waitFor({state:"hidden"});
 });
@@ -73,3 +74,11 @@ test("quick panel matches rendered semantic colors and saves visual references",
  await page.locator("#quickTheme").click();await page.locator("#quickPalette").getByRole("button",{name:"Salvia"}).click();await assertColors();const lightPath=info.outputPath("quick-panel-light-sage.png");await panel.screenshot({path:lightPath,animations:"disabled"});await info.attach("quick-panel-light-sage.png",{path:lightPath,contentType:"image/png"});
  await page.setViewportSize({width:390,height:700});await noOverflow(page);const rect=await panel.boundingBox();expect(rect.x).toBeGreaterThanOrEqual(0);expect(rect.x+rect.width).toBeLessThanOrEqual(391);await page.keyboard.press("Escape");await expect(panel).not.toBeVisible();
 });
+
+test("empty library has no default bank and supports creation",async({page})=>{
+ await page.evaluate(()=>{localStorage.setItem("sq-collections","[]");localStorage.removeItem("sq-active-bank")});await page.reload();await library(page);await expect(page.locator("#bankCards .bank-card:not(.bank-add)")).toHaveCount(0);await page.locator("#addQuiz").click();await expect(page.locator("#bankEditor")).toBeVisible();await page.locator("#editorClose").click();await noOverflow(page);
+});
+test("focus mode preserves quiz and restores sidebar",async({page})=>{
+ await library(page);await page.locator("#bankCards .bank-card").first().getByRole("button",{name:"Iniciar cuestionario"}).click();const title=await page.locator("#panel .quiz-title").textContent();await page.locator("#quickSettings").click();await page.locator("#quickFocus").click();await expect(page.locator("#appRail")).toBeHidden();await expect(page.locator("#exitFocus")).toBeVisible();await expect(page.locator("#panel .quiz-title")).toHaveText(title);await noOverflow(page);await page.locator("#exitFocus").click();await expect(page.locator("#appRail")).toBeVisible();await expect(page.locator("#panel .quiz-title")).toHaveText(title);
+});
+test("quick panel accessibility and keyboard dismissal",async({page},info)=>{await library(page);await page.locator("#quickSettings").click();const report=await new AxeBuilder({page}).include("#quickPanel").withTags(["wcag2a","wcag2aa","wcag21aa","wcag2aaa"]).analyze();await info.attach("axe-quick-panel.json",{body:JSON.stringify(report.violations,null,2),contentType:"application/json"});await page.keyboard.press("Escape");await expect(page.locator("#quickSettings")).toBeFocused();await expect(page.locator("#quickPanel")).toBeHidden();expect(report.violations.map(x=>({id:x.id,impact:x.impact}))).toEqual([])});
