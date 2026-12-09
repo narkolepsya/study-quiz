@@ -8,3 +8,6 @@ Pruebas pendientes: ejecutar SQL, validar claves/modelo, hacer una generación y
 
 ## Proveedores opcionales
 OpenAI: OPENAI_API_KEY + STUDY_AI_MODEL. Gemini: GEMINI_API_KEY + GEMINI_MODEL. Claude: ANTHROPIC_API_KEY + CLAUDE_MODEL. Configurar únicamente proveedores autorizados y compatibles con la edad y condiciones aplicables. El selector muestra disponibilidad de configuración, no verifica saldo ni funcionamiento. No se envían claves al navegador. Todos comparten la cuota existente; no hay fallback automático ni reintentos.
+
+## PDF y desarrollo
+Extracción local con PDF.js 4.10.38, cargado bajo demanda, sin almacenar el archivo en Supabase ni subirlo a Vercel. Máximo 15 MB, 100 páginas y 30.000 caracteres; no se trunca silenciosamente. No hay OCR ni análisis visual: revisar orden, tablas, fórmulas e imágenes. El texto solo se envía al proveedor al confirmar generación. Corrección de desarrollo individual basada en modelo y criterios, con caché en memoria de hasta 50 resultados por pestaña; no altera calificaciones. Pruebas reales de PDF, red y proveedor pendientes.
