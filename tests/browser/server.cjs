@@ -1,0 +1,4 @@
+"use strict";
+const http=require("node:http"),fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,"../../public");
+http.createServer((req,res)=>{const url=new URL(req.url,"http://localhost");if(url.pathname.startsWith("/api/")){res.writeHead(503,{"Content-Type":"application/json"});return res.end(JSON.stringify({error:"Test offline"}))}const file=path.resolve(root,"."+ (url.pathname==="/"?"/index.html":url.pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end()}const type={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".txt":"text/plain"}[path.extname(file)]||"application/octet-stream";fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);return res.end()}res.writeHead(200,{"Content-Type":type});res.end(data)})}).listen(4173,"127.0.0.1");

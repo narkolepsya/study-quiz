@@ -164,3 +164,5 @@ body[data-screen=workspace] #siteFooter,body[data-screen=friendsDialog] #siteFoo
 
 /* Current question and rich procedural text */
 .quiz-content .nav [aria-current=step]{outline:2px solid var(--accent);outline-offset:1px;font-weight:750}.quiz-content .nav .answered{background:var(--soft);color:var(--ink)}.quiz-content .concept-step-text{min-width:0;overflow-wrap:anywhere}.quiz-content .concept-step-text .inline-math-block{max-width:100%;overflow-x:auto}.quiz-content .option-content .inline-math-block{max-width:100%;overflow-x:auto}
+
+.saved-quiz-tools{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.saved-quiz-tools summary{font-weight:650;cursor:pointer}.saved-quiz-item{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.saved-quiz-item .actions{display:flex;flex-wrap:wrap;gap:6px}.saved-quiz-item .actions button{font-size:12px;padding:7px 10px}.saved-quiz-tools p{font-size:13px}
