@@ -88,8 +88,6 @@ html:not(.dark)[data-intensity="full"]{--swatch-lavender:#523474;--swatch-rose:#
 /* Question review and color-independent status. */
 html.colorblind:not(.dark){--good:#174e8a!important;--good-bg:#e5efff!important;--bad:#884006!important;--bad-bg:#fff0d9!important}
 html.colorblind.dark{--good:#b4d4ff!important;--good-bg:#1c3554!important;--bad:#ffcc91!important;--bad-bg:#4a3020!important}
-#workspace.quiz-active .nav button.active,#workspace.quiz-active .nav button[aria-current=step],#sharedQuestion .room-round-nav span.active,#sharedQuestion .room-round-nav [aria-current=step]{background:color-mix(in srgb,var(--accent) 60%,#181820);color:#fff!important;border:2px solid var(--accent);font-weight:800;outline-offset:2px}
-#workspace.quiz-active .nav button.active,#workspace.quiz-active .nav button[aria-current=step],#sharedQuestion .room-round-nav span.active,#sharedQuestion .room-round-nav [aria-current=step]{background:color-mix(in srgb,var(--accent) 35%,#181820)}
 #panel .reason-block.reason-locked,#sharedQuestion .reason-block.reason-locked{padding:0;margin:0;border:0;background:none;min-width:0;max-width:100%}
 .saved-reason{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:12px 14px;margin:0;border-radius:8px;background:var(--bg);line-height:1.65}
 #panel .option-disclosure,#sharedQuestion .option-disclosure{border:1px solid var(--line);border-radius:8px;margin:4px 0 12px;background:var(--paper)}
@@ -122,4 +120,15 @@ html.colorblind.dark{--good:#b4d4ff!important;--good-bg:#1c3554!important;--bad:
 #panel button:not(.primary):not(:disabled):not(.active):hover,#friendsDialog button:not(.primary):not(:disabled):not(.active):hover,.settings-content button:not(:disabled):hover,.bank-card button:not(:disabled):hover{background:var(--soft);border-color:var(--accent)}
 #panel details>summary:hover,#sharedStudy details>summary:hover{background:color-mix(in srgb,var(--soft) 85%,var(--accent));border-radius:7px}
 #sharedResults .round-response:hover{background:color-mix(in srgb,var(--paper) 90%,var(--soft))}
+}
+
+/* Active question uses the audited accent/on-accent pair, not a darkened approximation. */
+#workspace.quiz-active #panel .nav button[aria-current=step],#friendsDialog #sharedQuestion .room-round-nav [aria-current=step]{background:var(--accent)!important;color:var(--primary-text)!important;border:1px solid var(--accent);font-weight:800;box-shadow:none;outline:none}
+#workspace.quiz-active #panel .nav button[aria-current=step]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#workspace.quiz-active #panel .nav button:not([aria-current=step]),#friendsDialog #sharedQuestion .room-round-nav span:not([aria-current=step]){background:var(--paper);box-shadow:none;border:1px solid var(--control-line)}
+@media(hover:hover) and (pointer:fine){
+#workspace.quiz-active #panel .nav button:not([aria-current=step]):not(:disabled):hover{background:var(--soft)!important;border-color:var(--accent);color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}
+#panel .option:not(:disabled):not(.is-selected):not(.active):hover,#sharedQuestion .option:not(:disabled):not(.is-selected):not(.active):hover{background:var(--soft)!important;border-color:var(--accent)}
+#workspaceToolbar button:not(:disabled):not(.primary):hover,#friendsDialog button:not(:disabled):not(.primary):not(.active):hover,.settings-content button:not(:disabled):not(.primary):hover,.bank-card button:not(:disabled):not(.primary):hover{background:var(--soft);border-color:var(--accent)}
+button.primary:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--primary-text)}
 }
