@@ -1,0 +1,38 @@
+name: Competitive database checks
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'tests/sql/**'
+      - '.github/workflows/competitive-db.yml'
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: study
+        options: >-
+          --health-cmd "pg_isready -U postgres -d study"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixture and migrations, exercise permissions
+        run: |
+          cat tests/sql/base.sql \
+            supabase/migrations/20261209040500_shared_sessions.sql \
+            supabase/migrations/20261209051000_private_group_answers.sql \
+            supabase/migrations/20261209051500_round_review.sql \
+            supabase/migrations/20261209052500_room_profiles_banks.sql \
+            supabase/migrations/20261209053500_room_departures.sql \
+            supabase/migrations/20261209060000_saved_room_quizzes.sql \
+            supabase/migrations/20261209070000_round_ready.sql \
+            supabase/migrations/20261209071000_competitive.sql \
+            tests/sql/competitive.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d study -v ON_ERROR_STOP=1

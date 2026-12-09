@@ -1,0 +1,3 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),{rankCompetition}=require("../public/quiz-state.js");
+test("weighted competition excludes creator and handles ties",()=>{const qs=[{id:"a",type:"single",correct:0,points:2,subject:"M",unit:"U"},{id:"b",type:"numeric",correct:2,points:1,subject:"M",unit:"U"}];const people=["host","ana","bea","cam"].map(x=>({user_id:x,display_name:x}));const answers=[{user_id:"host",question_id:"a",answer:0},{user_id:"ana",question_id:"a",answer:0},{user_id:"bea",question_id:"a",answer:0},{user_id:"cam",question_id:"b",answer:2}];const ranked=rankCompetition(qs,people,answers,"host");assert.deepEqual(ranked.map(r=>[r.name,r.rank,r.earned]),[["ana",1,2],["bea",1,2],["cam",3,1]]);});
