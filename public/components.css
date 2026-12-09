@@ -228,3 +228,7 @@ html:not(.no-motion) .quick-panel:not([hidden]){animation:quick-enter 160ms ease
 .quiz-content .math-card{background:var(--bg)}
 @media(hover:hover) and (pointer:fine){.bank-card button:not(:disabled):hover,.room-module button:not(:disabled):hover{border-color:var(--accent)}}
 html.high-contrast .bank-card,html.high-contrast .room-module{border-color:var(--control-line)}
+
+/* Compact widths: the document reflows, only wide mathematical content scrolls locally. */
+@media(max-width:360px){body>header{gap:6px;padding-inline:8px}body>header .brand{flex:1 1 100%;min-width:0}body>header .icon-button{width:44px;height:44px;flex:none}body>header #stats{font-size:12px;flex:1 1 auto}#quickPanel .swatches button{min-width:28px;min-height:28px}.workspace-toolbar,.room-header-actions{flex-wrap:wrap}.quiz-content .nav{gap:5px}.quiz-content .quiz-title{overflow-wrap:anywhere}.quick-panel{inset-inline-end:8px;max-width:calc(100vw - 16px)}}
+html.high-contrast .quick-panel .swatches button[aria-pressed=true]::after{border-color:var(--primary-text)}
