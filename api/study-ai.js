@@ -40,7 +40,7 @@ module.exports=async function(req,res){
  else if(provider==="gemini"){endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model.replace(/^models\//,""))+":generateContent";headers={"x-goog-api-key":key};body={systemInstruction:{parts:[{text:instructions}]},contents:[{role:"user",parts:[{text:b.prompt}]}],generationConfig:{maxOutputTokens:limit,responseMimeType:"application/json"}}}
  else{endpoint="https://api.anthropic.com/v1/messages";headers={"x-api-key":key,"anthropic-version":"2023-06-01"};body={model,max_tokens:limit,system:instructions+" Devuelve JSON sin Markdown.",messages:[{role:"user",content:b.prompt}]}}
  const r=await fetch(endpoint,{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});
- if(!r.ok)return res.status(r.status===429?429:r.status===401&&personal?401:502).json({error:r.status===401&&personal?"La clave personal no fue aceptada.":"El proveedor no pudo completar la solicitud. Revisa modelo y cuota."});
+ if(!r.ok){const err=await r.json().catch(()=>({}));return res.status(502).json({error:"Google ("+r.status+"): "+(err.error?.message||JSON.stringify(err))});}
  const data=await r.json();let raw="";
  if(provider==="openai"){if(data.status!=="completed")return res.status(502).json({error:"Respuesta incompleta."});raw=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("")}
  else if(provider==="gemini"){const c=data.candidates?.[0];if(c?.finishReason!=="STOP")return res.status(502).json({error:"Respuesta incompleta o bloqueada."});raw=(c.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||"").join("")}
