@@ -34,3 +34,23 @@ button:not(.option):not(.nav button):not(.swatches button){border-radius:999px}
 .cursor-one{top:42%;left:55%;animation:cursorA 5s ease-in-out infinite}.cursor-two{top:72%;left:36%;color:#377d59;animation:cursorB 6s ease-in-out infinite}
 @keyframes cursorA{0%,100%{transform:translate(0,0)}50%{transform:translate(38px,25px)}}@keyframes cursorB{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,-16px)}}
 @media(max-width:580px){.top-nav button{font-size:11px}.top-nav svg{width:15px;height:15px}.icon-button,.avatar-button{width:37px;height:37px}}
+
+/* Streamlined study setup */
+button:not(.option):not(.nav button):not(.swatches button){border-radius:10px}
+.icon-button,.avatar-button,.settings-heading button{border-radius:50%!important}
+.nav button{border-radius:9px}
+#workspace aside{padding:20px;max-height:none;overflow:visible;scrollbar-gutter:auto;position:static;border-radius:15px}
+#workspace{grid-template-columns:minmax(260px,300px) minmax(0,1fr)}
+#workspace.filters-hidden{grid-template-columns:minmax(0,1fr)}
+.session-heading h2{font-size:24px;margin:4px 0}.session-heading p{margin:0 0 18px;font-size:13px}
+.selected-bank{font-weight:650;font-size:14px;line-height:1.5;padding:12px 0;overflow-wrap:anywhere}
+#start{text-align:center;padding:13px 12px;font-weight:700;margin:4px 0 12px}
+.session-summary{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 16px;background:var(--bg)}
+.session-summary div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0}.session-summary strong{text-align:right;overflow-wrap:anywhere}
+#studyFilters details{border-top:1px solid var(--line);padding:13px 0;margin:8px 0}
+#studyFilters summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--accent);padding:3px 0}
+#studyFilters details[open] summary{margin-bottom:12px}
+#studyFilters label{margin:10px 0}#studyFilters select{min-width:0;width:100%;text-overflow:ellipsis}
+#guideDialog{width:min(650px,calc(100% - 24px))}.guide-items{display:grid;gap:10px;margin:16px 0}.guide-items article{border:1px solid var(--line);border-radius:12px;padding:14px}.guide-items h3{margin:0 0 5px;color:var(--accent)}.guide-items p{margin:0;font-size:14px}
+.quick-start{padding:24px;background:var(--soft);border-radius:14px;margin:18px 0}.quick-start h2{margin:0 0 8px}.quick-start p{margin:8px 0 16px}.quick-start button{margin-right:8px}.quick-start .primary{padding:12px 20px}
+@media(max-width:720px){#workspace{grid-template-columns:1fr}#workspace aside{padding:16px}}
