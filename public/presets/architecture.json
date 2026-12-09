@@ -905,7 +905,6 @@
       "La coincidencia de destinos sí importa."
     ],
     "feedback": "Una WAW es una dependencia de salida: el resultado arquitectónico final debe corresponder a la última escritura en orden de programa.",
-    "latex": null,
     "steps": [
       "Identificar los registros destino de ambas instrucciones.",
       "Comprobar que ninguna lee R2.",
@@ -1054,7 +1053,6 @@
       "B=1 descarta acceso de palabra."
     ],
     "feedback": "Los campos deben interpretarse conjuntamente según el formato de transferencia simple.",
-    "latex": null,
     "steps": [
       "I=0: desplazamiento inmediato.",
       "B=1: byte.",
@@ -1084,7 +1082,6 @@
       "El ejercicio trata caché, no necesariamente memoria virtual."
     ],
     "feedback": "Una caché directa limita cada bloque a una línea particular. La alternancia provoca reemplazos repetidos aunque otras líneas estén vacías.",
-    "latex": null,
     "steps": [
       "Identificar que ambas direcciones comparten índice.",
       "Observar que cada acceso expulsa el bloque anterior.",
