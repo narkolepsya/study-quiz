@@ -12,3 +12,8 @@ El preset Arquitectura se incluye en public/presets/architecture.json. Los banco
 
 ## Fórmulas en contenido
 Se admiten delimitadores LaTeX en enunciados, opciones y explicaciones; las barras invertidas deben escaparse en JSON. El campo latex sigue siendo una fórmula independiente sin delimitadores.
+
+## Fundamentaciones por pregunta
+
+Fundamentación escrita por pregunta: añade "justification": {"required": true, "prompt": "Explica tu razonamiento", "model": "Fundamentación esperada", "criteria": ["Concepto que debe incluir", "Segundo criterio"]}. Puede combinarse con single, multiple, tf, tf-reason o numeric. Omite el campo si no requiere respuesta escrita. El tipo se declara con type; si falta, se infiere de la estructura de options, correct y model, no del significado del enunciado. El tipo tf-reason antiguo conserva alternativas con fundamentación; usa justification para solicitar texto libre. No incluyas claves API.
+La revisión local muestra modelo y criterios y permite autoevaluarse. La corrección automática por IA aún no está conectada. El historial registra el texto confirmado y su autoevaluación por separado del puntaje de selección.
