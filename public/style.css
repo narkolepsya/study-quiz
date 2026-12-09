@@ -84,3 +84,5 @@ button:not(.primary),select,input[type=text],input[type=number],textarea,.option
 #sharedStudy{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}#sharedQuestion h2{font-size:clamp(19px,2vw,27px)}.shared-option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--control-line,var(--line));border-radius:9px;color:var(--ink);cursor:pointer}.shared-option:has(input:checked){background:var(--soft);border-color:var(--accent)}#sharedQuestion form>button{margin-top:12px}#sharedResults p{overflow-wrap:anywhere}#friendsDialog{width:min(850px,calc(100% - 24px))}
 
 #aiSource{min-height:110px}#aiNotice button{margin:5px 8px 5px 0}.reason-review ul{overflow-wrap:anywhere}
+
+#sourceStatus{font-size:13px;overflow-wrap:anywhere}.ai-review-output{margin-top:14px;overflow-wrap:anywhere}.ai-review-output:empty{display:none}.ai-review-output h4{margin:12px 0 8px}.ai-review-output li{margin:6px 0}
