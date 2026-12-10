@@ -141,3 +141,10 @@ button.primary:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--primary-tex
 .editor-image-controls input[type=file]{max-width:100%}
 
 .my-rooms{margin:0 0 18px}.my-rooms-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.my-rooms-heading h3{margin:0}.my-room-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--control-line);border-radius:10px;padding:12px;margin:8px 0;min-width:0}.my-room-card>div:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.my-room-card small{display:block;margin-top:4px}.my-room-actions{display:flex;gap:6px;flex-wrap:wrap}.my-room-actions button{margin:0}.my-room-remove{color:var(--bad)}@media(hover:hover){.my-room-actions button:not(:disabled):hover{background:var(--soft)}.my-room-actions .my-room-remove:not(:disabled):hover{background:var(--bad-bg)}}
+
+/* Structured questions: separate problem, context and task without altering theme colors. */
+.quiz-content .quiz-title,.editor-preview .quiz-title{white-space:pre-wrap;overflow-wrap:anywhere}
+.structured-question{min-width:0;margin-block:20px 12px}
+.structured-question .quiz-title{margin:0 0 16px;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.35}
+.question-context{white-space:pre-wrap;font-size:1rem;font-weight:400;line-height:1.65;overflow-wrap:anywhere;margin:0 0 12px}
+.question-task{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.05rem;font-weight:600;line-height:1.55;border-top:1px solid var(--control-line);padding-top:16px;margin:18px 0 16px}
