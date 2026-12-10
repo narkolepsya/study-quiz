@@ -35,4 +35,6 @@ jobs:
             supabase/migrations/20261209060000_saved_room_quizzes.sql \
             supabase/migrations/20261209070000_round_ready.sql \
             supabase/migrations/20261209071000_competitive.sql \
-            tests/sql/competitive.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d study -v ON_ERROR_STOP=1
+            supabase/migrations/20261210183000_my_rooms.sql \
+            tests/sql/competitive.sql \
+            tests/sql/my_rooms.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d study -v ON_ERROR_STOP=1
