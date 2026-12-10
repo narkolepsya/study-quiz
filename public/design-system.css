@@ -132,3 +132,10 @@ html.colorblind.dark{--good:#b4d4ff!important;--good-bg:#1c3554!important;--bad:
 #workspaceToolbar button:not(:disabled):not(.primary):hover,#friendsDialog button:not(:disabled):not(.primary):not(.active):hover,.settings-content button:not(:disabled):not(.primary):hover,.bank-card button:not(:disabled):not(.primary):hover{background:var(--soft);border-color:var(--accent)}
 button.primary:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--primary-text)}
 }
+
+/* Embedded question diagrams: keep original paper background and fit narrow screens. */
+.question-image{margin:16px 0;min-width:0;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.question-image img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;object-fit:contain;margin:auto;border-radius:5px;background:white}
+.question-image img[hidden]{display:none}
+.editor-image-controls{display:grid;gap:10px;margin:14px 0;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.editor-image-controls input[type=file]{max-width:100%}
