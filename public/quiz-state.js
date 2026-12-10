@@ -27,6 +27,7 @@ function reviewQuestionKeywords(q,answer){if(!q||typeof answer!=="string"||!answ
 }
 function parseKeywordCriteria(value){const lines=String(value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return undefined;return lines.map(line=>{const at=line.indexOf("::");return {label:at<0?"":line.slice(0,at).trim(),groups:at<0?[]:line.slice(at+2).split(";").map(group=>group.split("|").map(x=>x.trim()))}})}
 function formatKeywordCriteria(value){return (value||[]).map(c=>c.label+" :: "+c.groups.map(group=>group.join(" | ")).join(" ; ")).join("\n")}
-return {normalizeKeyword,validKeywordCriteria,reviewKeywords,reviewQuestionKeywords,parseKeywordCriteria,formatKeywordCriteria,prepareQuestions,validPromptImage,grade,collectResult,toggleAnswer,isSelected,roomCanApply,readPages,createReviewCache,rankCompetition};
+function roundReadiness(members,readyIds,answeredIds){if(!Array.isArray(readyIds))return null;const ready=new Set(readyIds),answered=new Set(answeredIds||[]);return members.filter(m=>!m.spectator).map(m=>({member:m,state:ready.has(m.user_id)?"ready":answered.has(m.user_id)?"not-ready":"pending"}))}
+return {roundReadiness,normalizeKeyword,validKeywordCriteria,reviewKeywords,reviewQuestionKeywords,parseKeywordCriteria,formatKeywordCriteria,prepareQuestions,validPromptImage,grade,collectResult,toggleAnswer,isSelected,roomCanApply,readPages,createReviewCache,rankCompetition};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=StudyState;
