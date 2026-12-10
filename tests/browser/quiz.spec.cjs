@@ -109,3 +109,5 @@ test("active question fill follows palette and hover changes inactive background
  await expect.poll(async()=>{const c=await colors(first);return c.bg===c.paper}).toBe(true);
  await expect.poll(async()=>{const c=await colors(second);return c.bg===c.accent&&c.fg===c.on}).toBe(true);
 });
+
+test("save session settings without starting and restore on reopen",async({page})=>{await library(page);await page.locator("#bankCards .bank-card:not(.bank-add)").first().getByRole("button",{name:"Personalizar sesión"}).click();await page.locator("#shuffle").uncheck();await page.locator("#count").fill("2");await page.locator("#saveSessionOptions").click();await expect(page.locator("#sessionOptionsStatus")).toContainText("Configuración guardada");await expect(page.locator("#panel .quiz-title")).toHaveCount(0);await page.reload();await library(page);await page.locator("#bankCards .bank-card:not(.bank-add)").first().getByRole("button",{name:"Personalizar sesión"}).click();await expect(page.locator("#shuffle")).not.toBeChecked();await expect(page.locator("#count")).toHaveValue("2")});
