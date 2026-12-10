@@ -150,3 +150,5 @@ button.primary:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--primary-tex
 .question-task{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.05rem;font-weight:600;line-height:1.55;border-top:1px solid var(--control-line);padding-top:16px;margin:18px 0 16px}
 
 .room-progress-people{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere}.room-progress-people small{display:block}.room-countdown{font-variant-numeric:tabular-nums}.room-avatar-stack .room-avatar.ready{outline:2px solid var(--good);z-index:1}.room-avatar-stack .room-avatar.not-ready{opacity:.65}
+
+.keyword-review{margin-block:10px;min-width:0;overflow-wrap:anywhere}.keyword-review ul{padding-inline-start:20px}.keyword-review li{margin-block:4px}.keyword-detected{color:var(--good)}

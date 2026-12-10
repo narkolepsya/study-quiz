@@ -1,0 +1,22 @@
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+select set_config('test.early',public.create_study_room('Early answers test','[{"id":"a","type":"single","prompt":"A?","options":["A","B"],"correct":0}]'::jsonb,'Host')::text,false);
+select set_config('test.early_code',(select code from public.rooms where id=current_setting('test.early')::uuid),false);
+select public.advance_study_room(current_setting('test.early')::uuid,0,'active');
+select public.submit_study_answer(current_setting('test.early')::uuid,'a','0'::jsonb,null);
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+select public.join_collaborative_room(current_setting('test.early_code'),'Guest','#C6B9EF',false);
+do $$ begin if exists(select 1 from public.room_answers where room_id=current_setting('test.early')::uuid) then raise exception 'Early answer leaked to unanswered participant';end if;end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000003',false);
+select public.join_collaborative_room(current_setting('test.early_code'),'Viewer','#C6B9EF',true);
+do $$ begin if (select count(*) from public.room_answers where room_id=current_setting('test.early')::uuid)<>1 then raise exception 'Spectator cannot read submitted answer';end if;end $$;
+-- Replace viewer with a regular participant so the round stays incomplete when guest submits.
+select public.leave_study_room(current_setting('test.early')::uuid,auth.uid());
+select public.join_collaborative_room(current_setting('test.early_code'),'Guest 2','#C6B9EF',false);
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+select public.submit_study_answer(current_setting('test.early')::uuid,'a','1'::jsonb,null);
+do $$ begin if (select count(*) from public.room_answers where room_id=current_setting('test.early')::uuid)<>2 then raise exception 'Submitted participant cannot read others';end if;end $$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000003',false);
+do $$ begin if exists(select 1 from public.room_answers where room_id=current_setting('test.early')::uuid) then raise exception 'Unanswered participant can read others';end if;end $$;
+reset role;
