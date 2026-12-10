@@ -40,4 +40,5 @@ jobs:
             supabase/migrations/20261210200500_majority_countdown.sql \
             tests/sql/competitive.sql \
             tests/sql/my_rooms.sql \
-            tests/sql/collaborative_controls.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d study -v ON_ERROR_STOP=1
+            tests/sql/collaborative_controls.sql \
+            tests/sql/majority_countdown.sql | docker exec -i ${{ job.services.postgres.id }} psql -U postgres -d study -v ON_ERROR_STOP=1

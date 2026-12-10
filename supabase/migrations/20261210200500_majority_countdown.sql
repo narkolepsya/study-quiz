@@ -21,6 +21,7 @@ begin
    else update public.rooms set current_question=current_question+1 where id=p_room; end if;
  elsif due is null then
    insert into public.study_round_countdown values(p_room,q,clock_timestamp()+interval '30 seconds') on conflict(room_id) do update set question_id=excluded.question_id,deadline=excluded.deadline;
+   update public.rooms set host_id=host_id where id=p_room;
  end if;
 end; $$;
 revoke all on function public.evaluate_study_countdown(uuid) from public,anon,authenticated;
