@@ -17,6 +17,24 @@ begin
  update public.rooms set host_id=host_id where id=r.id;
  return r.id;
 end; $$;
+-- Keep the legacy join entry point, but route collaborative rooms through the same checks.
+do $$ begin
+ if to_regprocedure('public.join_study_room_legacy_controls(text,text,text)') is null then
+   alter function public.join_study_room(text,text,text) rename to join_study_room_legacy_controls;
+ end if;
+end $$;
+revoke all on function public.join_study_room_legacy_controls(text,text,text) from public,anon,authenticated;
+create or replace function public.join_study_room(p_code text,p_display_name text,p_color text default '#C6B9EF')
+returns uuid language plpgsql security definer set search_path='' as $$
+begin
+ if auth.uid() is null then raise exception 'No autorizado'; end if;
+ if exists(select 1 from public.rooms where upper(code)=upper(p_code) and mode='collaborative') then
+  return public.join_collaborative_room(p_code,p_display_name,p_color,false);
+ end if;
+ return public.join_study_room_legacy_controls(p_code,p_display_name,p_color);
+end; $$;
+revoke all on function public.join_study_room(text,text,text) from public,anon;
+grant execute on function public.join_study_room(text,text,text) to authenticated;
 create or replace function public.skip_study_question(p_room uuid,p_expected integer,p_question text)
 returns void language plpgsql security definer set search_path='' as $$
 declare r public.rooms%rowtype;
