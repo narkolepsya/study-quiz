@@ -14,8 +14,19 @@ function prepareQuestions(questions,shuffle=false,count=questions.length,random=
 function normalizeKeyword(value){return String(value).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()}
 function validKeywordCriteria(value){if(value===undefined)return true;return Array.isArray(value)&&value.length>0&&value.length<=20&&value.every(c=>c&&typeof c.label==="string"&&c.label.trim()&&c.label.length<=300&&Array.isArray(c.groups)&&c.groups.length>0&&c.groups.length<=10&&c.groups.every(group=>Array.isArray(group)&&group.length>0&&group.length<=15&&group.every(term=>typeof term==="string"&&term.length<=200&&normalizeKeyword(term))))}
 function reviewKeywords(criteria,answer){if(!validKeywordCriteria(criteria)||!criteria||typeof answer!=="string"||!answer.trim())return null;const text=" "+normalizeKeyword(answer)+" ";const items=criteria.map(c=>({label:c.label,matched:c.groups.every(group=>group.some(term=>text.includes(" "+normalizeKeyword(term)+" ")))}));return {items,matched:items.filter(c=>c.matched).length,total:items.length}}
+// Legacy banks contain prose criteria, not curated keyword groups. Report lexical
+// overlap only; never infer correctness or overwrite the original bank.
+const legacyStopWords=new Set("a al algo ante aqui asi aun aunque bajo bien cada como con contra cual cuales cuando cuanto de debe deben deberia del dentro desde donde dos el ella ellas ello ellos en entre era es esa esas ese eso esos esta estaba estan estar este esto estos explica explicar explique expresar forma fue ha haber hace hacer hacia hasta hay indica indicar indique la las le les lo los mas me mediante menos mi mientras misma mismo muy nada ni no nos o otra otras otro otros para parte pero por porque puede pueden pues que quien se sea segun ser si sido sin sobre son su sus tal tambien tanto te tiene tienen todo todos tras tu un una unas uno unos usa usar use utiliza utilizar utilice va valor varios ver y ya".split(" "));
+function legacyTerms(value){return [...new Set(normalizeKeyword(value).split(" ").filter(x=>x.length>=3&&!legacyStopWords.has(x)&&!/^\d+$/.test(x)))].slice(0,40)}
+function reviewQuestionKeywords(q,answer){if(!q||typeof answer!=="string"||!answer.trim())return null;
+ if(q.keywordCriteria!==undefined){const result=reviewKeywords(q.keywordCriteria,answer);return result?{...result,automatic:false}:null}
+ const criteria=q.type==="development"?q.criteria:q.justification?.criteria;
+ if(!Array.isArray(criteria)||!criteria.length)return null;
+ const answerTokens=new Set(legacyTerms(answer));const items=criteria.filter(c=>typeof c==="string"&&c.trim()).slice(0,20).map(label=>{const terms=legacyTerms(label);const detected=terms.filter(term=>answerTokens.has(term));return {label,terms,detected,matched:terms.length>0&&detected.length>=Math.min(terms.length,Math.max(2,Math.ceil(terms.length*.6)))}}).filter(c=>c.terms.length);
+ if(!items.length)return null;return {items,matched:items.filter(c=>c.matched).length,total:items.length,automatic:true}
+}
 function parseKeywordCriteria(value){const lines=String(value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return undefined;return lines.map(line=>{const at=line.indexOf("::");return {label:at<0?"":line.slice(0,at).trim(),groups:at<0?[]:line.slice(at+2).split(";").map(group=>group.split("|").map(x=>x.trim()))}})}
 function formatKeywordCriteria(value){return (value||[]).map(c=>c.label+" :: "+c.groups.map(group=>group.join(" | ")).join(" ; ")).join("\n")}
-return {normalizeKeyword,validKeywordCriteria,reviewKeywords,parseKeywordCriteria,formatKeywordCriteria,prepareQuestions,validPromptImage,grade,collectResult,toggleAnswer,isSelected,roomCanApply,readPages,createReviewCache,rankCompetition};
+return {normalizeKeyword,validKeywordCriteria,reviewKeywords,reviewQuestionKeywords,parseKeywordCriteria,formatKeywordCriteria,prepareQuestions,validPromptImage,grade,collectResult,toggleAnswer,isSelected,roomCanApply,readPages,createReviewCache,rankCompetition};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=StudyState;
